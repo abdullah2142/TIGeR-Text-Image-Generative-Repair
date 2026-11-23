@@ -23,10 +23,9 @@ full,B06XWJPPKN,,yellow,0.0,probe,,0.3858732682262094,foreground,True,yellow,Fal
 full,B071FJZVPH,white,,,pixel,gray,0.5830057453885698,foreground,False,white,False,0.0,1.0
 full,B071ZHL5VC,,,,probe,,0.48033600610920196,foreground,True,white,False,,0.0
 full,B07288BM2Q,brown,,,pixel,gray,0.7536012130401819,foreground,False,black,False,0.0,0.0
-full,B072JC9KZC,blue,,,probe,,,,False,cotton,False,,0.0
 full,B072ZK2FZ6,brown,,,probe,,0.3451242829827916,foreground,True,brown,False,,1.0
 full,B0735W3QK6,,,,probe,orange,0.6642904878592114,center_box,False,pink,False,0.0,0.0
-full,B073G8VWJX,,,,probe,,,,False,polyester,False,,0.0
+full,B073G8VWJX,,,,pixel,brown,0.8172097759674134,foreground,False,red,False,0.0,0.0
 full,B073P19B2D,black,yellow,0.0,,,,,False,,,,
 full,B075NR8HWJ,gray,gray,1.0,pixel,gray,0.8311869126348764,foreground,False,gray,True,1.0,1.0
 full,B075X2Y4HQ,black,,,probe,gray,0.2719367588932806,foreground,False,black,False,0.0,1.0
@@ -43,7 +42,6 @@ full,B07B4YVX6D,brown,,,pixel,gray,0.6768953068592057,foreground,False,black,Fal
 full,B07B4YY5JS,blue,blue,1.0,probe,,0.5366451325462241,center_box,True,blue,False,,1.0
 full,B07B4ZQXDG,blue,blue,1.0,probe,,0.4250389841835598,center_box,True,blue,False,,1.0
 full,B07B51JJG8,brown,gray,0.0,probe,,0.45377589663622186,center_box,True,gray,False,,0.0
-full,B07B78LY2F,gray,,,probe,,,,False,polyester,False,,0.0
 full,B07BG4HFD7,purple,,,pixel,pink,0.7994512347218757,foreground,False,purple,False,0.0,1.0
 full,B07BG5CNSY,blue,blue,1.0,pixel,blue,0.8850574712643678,foreground,False,blue,True,1.0,1.0
 full,B07BL227TW,black,black,1.0,pixel,black,0.7977658831743076,foreground,False,black,True,1.0,1.0
@@ -126,7 +124,7 @@ full,B08CXFQYS9,red,black,0.0,probe,,0.4407949213359095,foreground,True,black,Fa
 full,B08DFW361N,,black,0.0,pixel,black,0.555703358829398,foreground,False,black,True,0.0,0.0
 full,B08DKWTN5V,brown,brown,1.0,probe,,0.44503582395087,foreground,True,brown,False,,1.0
 full,B08F2G7JMZ,gray,gray,1.0,pixel,gray,0.8236498592270284,foreground,False,gray,True,1.0,1.0
-no_arbiter,B013R46R0W,blue,,,probe,,,,False,polyester,False,,0.0
+no_arbiter,B013R46R0W,blue,,,pixel,yellow,0.6539861065167053,foreground,False,green,False,0.0,0.0
 no_arbiter,B073751DML,blue,orange,0.0,,,,,False,,,,
 no_arbiter,B07BL63CN6,red,orange,0.0,,,,,False,,,,
 no_arbiter,B07DBF1BC9,white,,,probe,,0.5053037608486017,foreground,True,yellow,False,,0.0
@@ -134,7 +132,6 @@ no_arbiter,B07HZ1P1FX,gray,white,0.0,probe,,0.3648136449778901,foreground,True,w
 no_independent,B000V7TPSA,,,,probe,,0.5,foreground,True,yellow,False,,0.0
 no_independent,B000W8TLN2,multicolour,white,0.0,pixel,white,0.5654960981047937,foreground,False,white,True,0.0,0.0
 no_independent,B001CD1GJS,brown,brown,1.0,pixel,brown,0.5851490825688074,foreground,False,brown,True,1.0,1.0
-no_independent,B005GD4KIY,red,,,probe,,,,False,polyester,False,,0.0
 no_independent,B006A06O4K,white,brown,0.0,,,,,False,,,,
 no_independent,B007RJYJE0,brown,,,probe,,0.30148619957537154,foreground,True,brown,False,,1.0
 no_independent,B00FXW7WNS,gray,white,0.0,pixel,white,0.5655172413793104,foreground,False,white,True,0.0,0.0
@@ -160,11 +157,9 @@ no_independent,B0719SX5NS,white,blue,0.0,probe,,0.4250389841835598,center_box,Tr
 no_independent,B071FJZVPH,white,,,pixel,gray,0.5830057453885698,foreground,False,white,False,0.0,1.0
 no_independent,B071ZHL5VC,,,,probe,,0.48033600610920196,foreground,True,white,False,,0.0
 no_independent,B07288BM2Q,brown,,,pixel,gray,0.7536012130401819,foreground,False,black,False,0.0,0.0
-no_independent,B072FVHSZQ,gray,,,probe,,,,False,plastic,False,,0.0
-no_independent,B072JC9KZC,blue,,,probe,,,,False,cotton,False,,0.0
 no_independent,B072ZK2FZ6,brown,,,probe,,0.3451242829827916,foreground,True,brown,False,,1.0
 no_independent,B0735W3QK6,,,,probe,orange,0.6642904878592114,center_box,False,pink,False,0.0,0.0
-no_independent,B073G8VWJX,,,,probe,,,,False,polyester,False,,0.0
+no_independent,B073G8VWJX,,,,pixel,brown,0.8172097759674134,foreground,False,red,False,0.0,0.0
 no_independent,B073P19B2D,black,yellow,0.0,,,,,False,,,,
 no_independent,B073P1S8VQ,black,blue,0.0,,,,,False,,,,
 no_independent,B075NR8HWJ,gray,gray,1.0,pixel,gray,0.8311869126348764,foreground,False,gray,True,1.0,1.0
@@ -175,10 +170,8 @@ no_independent,B075X5444P,,,,pixel,gray,0.8874411871154542,foreground,False,gree
 no_independent,B075ZB5BQ6,white,multicolour,0.0,probe,,0.4110046781020272,center_box,True,multicolour,False,,0.0
 no_independent,B075ZBL75Z,,,,probe,,0.395860971079862,foreground,True,brown,False,,0.0
 no_independent,B0792HCFJR,white,,,probe,,0.480204937121565,foreground,True,gray,False,,0.0
-no_independent,B07B4D84TW,gray,,,probe,,,,False,polyester,False,,0.0
 no_independent,B07B4L9C4P,gray,,,pixel,gray,0.6764091858037579,foreground,False,black,False,1.0,0.0
 no_independent,B07B4MF2N5,brown,brown,1.0,pixel,brown,0.8833196384552178,foreground,False,brown,True,1.0,1.0
-no_independent,B07B4MKSB1,gray,,,probe,,,,False,plastic,False,,0.0
 no_independent,B07B4P4M31,gray,gray,1.0,pixel,gray,0.6402781492377642,foreground,False,gray,True,1.0,1.0
 no_independent,B07B4WH8ZQ,gray,gray,1.0,probe,,0.49431944753842727,center_box,True,gray,False,,1.0
 no_independent,B07B4WKMXB,yellow,orange,0.0,,,,,False,,,,
@@ -186,7 +179,6 @@ no_independent,B07B4YVX6D,brown,,,pixel,gray,0.6768953068592057,foreground,False
 no_independent,B07B4YY5JS,blue,blue,1.0,probe,,0.5366451325462241,center_box,True,blue,False,,1.0
 no_independent,B07B4ZQXDG,blue,blue,1.0,probe,,0.4250389841835598,center_box,True,blue,False,,1.0
 no_independent,B07B51JJG8,brown,gray,0.0,probe,,0.45377589663622186,center_box,True,gray,False,,0.0
-no_independent,B07B78LY2F,gray,,,probe,,,,False,polyester,False,,0.0
 no_independent,B07BG4HFD7,purple,,,pixel,pink,0.7994512347218757,foreground,False,purple,False,0.0,1.0
 no_independent,B07BG5CNSY,blue,blue,1.0,pixel,blue,0.8850574712643678,foreground,False,blue,True,1.0,1.0
 no_independent,B07BL227TW,black,black,1.0,pixel,black,0.7977658831743076,foreground,False,black,True,1.0,1.0
@@ -303,10 +295,9 @@ no_gen,B06XWJPPKN,,yellow,0.0,probe,,0.3858732682262094,foreground,True,yellow,F
 no_gen,B071FJZVPH,white,,,pixel,gray,0.5830057453885698,foreground,False,white,False,0.0,1.0
 no_gen,B071ZHL5VC,,,,probe,,0.48033600610920196,foreground,True,white,False,,0.0
 no_gen,B07288BM2Q,brown,,,pixel,gray,0.7536012130401819,foreground,False,black,False,0.0,0.0
-no_gen,B072JC9KZC,blue,,,probe,,,,False,cotton,False,,0.0
 no_gen,B072ZK2FZ6,brown,,,probe,,0.3451242829827916,foreground,True,brown,False,,1.0
 no_gen,B0735W3QK6,,,,probe,orange,0.6642904878592114,center_box,False,pink,False,0.0,0.0
-no_gen,B073G8VWJX,,,,probe,,,,False,polyester,False,,0.0
+no_gen,B073G8VWJX,,,,pixel,brown,0.8172097759674134,foreground,False,red,False,0.0,0.0
 no_gen,B073P19B2D,black,yellow,0.0,,,,,False,,,,
 no_gen,B075NR8HWJ,gray,gray,1.0,pixel,gray,0.8311869126348764,foreground,False,gray,True,1.0,1.0
 no_gen,B075X2Y4HQ,black,,,probe,gray,0.2719367588932806,foreground,False,black,False,0.0,1.0
@@ -323,7 +314,6 @@ no_gen,B07B4YVX6D,brown,,,pixel,gray,0.6768953068592057,foreground,False,black,F
 no_gen,B07B4YY5JS,blue,blue,1.0,probe,,0.5366451325462241,center_box,True,blue,False,,1.0
 no_gen,B07B4ZQXDG,blue,blue,1.0,probe,,0.4250389841835598,center_box,True,blue,False,,1.0
 no_gen,B07B51JJG8,brown,gray,0.0,probe,,0.45377589663622186,center_box,True,gray,False,,0.0
-no_gen,B07B78LY2F,gray,,,probe,,,,False,polyester,False,,0.0
 no_gen,B07BG4HFD7,purple,,,pixel,pink,0.7994512347218757,foreground,False,purple,False,0.0,1.0
 no_gen,B07BG5CNSY,blue,blue,1.0,pixel,blue,0.8850574712643678,foreground,False,blue,True,1.0,1.0
 no_gen,B07BL227TW,black,black,1.0,pixel,black,0.7977658831743076,foreground,False,black,True,1.0,1.0
@@ -414,7 +404,6 @@ no_gamma,B001ELJB6S,,,,pixel,black,0.7798142717497556,foreground,False,brown,Fal
 no_gamma,B002CM3J2A,green,,,probe,,0.36288705725105813,center_box,True,brown,False,,0.0
 no_gamma,B002EQ9U18,,,,probe,,0.5045153521974715,foreground,True,purple,False,,0.0
 no_gamma,B005GD3I3C,blue,blue,1.0,probe,,0.5420974889217134,foreground,True,blue,False,,1.0
-no_gamma,B005GD4KIY,red,,,probe,,,,False,polyester,False,,0.0
 no_gamma,B007RJYJE0,brown,,,probe,,0.30148619957537154,foreground,True,brown,False,,1.0
 no_gamma,B00DUGZFLK,black,white,0.0,,,,,False,,,,
 no_gamma,B00FRIJ9CU,gray,green,0.0,,,,,False,,,,
@@ -428,7 +417,7 @@ no_gamma,B00N1PD558,gray,,,pixel,white,0.6619469026548672,foreground,False,gray,
 no_gamma,B00NFSDMLS,yellow,white,0.0,pixel,white,0.6492537313432836,foreground,False,white,True,0.0,0.0
 no_gamma,B00OYSME7Q,,,,pixel,gray,0.605002156101768,foreground,False,white,False,0.0,0.0
 no_gamma,B00SKWZFVO,white,red,0.0,probe,,0.3692493946731235,foreground,True,red,False,,0.0
-no_gamma,B00UTHD3GC,green,,,probe,,,,False,stone,False,,0.0
+no_gamma,B00UTHD3GC,green,green,1.0,probe,green,0.4901500938086304,foreground,False,green,True,1.0,1.0
 no_gamma,B013R3OU3E,brown,gray,0.0,pixel,gray,0.9317411924119241,foreground,False,gray,True,0.0,0.0
 no_gamma,B013R3Q62C,,,,pixel,brown,0.7998334258745141,foreground,False,red,False,0.0,0.0
 no_gamma,B013R47FJE,,gray,0.0,pixel,gray,0.7337579617834394,foreground,False,gray,True,0.0,0.0
@@ -454,7 +443,6 @@ no_gamma,B071HHXB27,blue,blue,1.0,probe,blue,0.7888498683055312,center_box,False
 no_gamma,B071KSL83D,red,,,probe,gray,0.45349051390679684,foreground,False,red,False,0.0,1.0
 no_gamma,B071ZHL5VC,,,,probe,,0.48033600610920196,foreground,True,white,False,,0.0
 no_gamma,B07288BM2Q,brown,,,pixel,gray,0.7536012130401819,foreground,False,black,False,0.0,0.0
-no_gamma,B072JC9KZC,blue,,,probe,,,,False,cotton,False,,0.0
 no_gamma,B072PW7DQN,pink,,,probe,gray,0.32813544219202495,center_box,False,red,False,0.0,0.0
 no_gamma,B072PXBV6F,gray,gray,1.0,probe,,0.34974381822232126,center_box,True,gray,False,,1.0
 no_gamma,B072ZK2FZ6,brown,,,probe,,0.3451242829827916,foreground,True,brown,False,,1.0
@@ -463,7 +451,7 @@ no_gamma,B0735W3QK6,,,,probe,orange,0.6642904878592114,center_box,False,pink,Fal
 no_gamma,B0735W9DK3,,,,probe,orange,0.6052572956114948,center_box,False,yellow,False,0.0,0.0
 no_gamma,B073751DML,blue,orange,0.0,,,,,False,,,,
 no_gamma,B073G8VWJ6,blue,,,pixel,gray,0.7029042386185244,foreground,False,blue,False,0.0,1.0
-no_gamma,B073G8VWJX,,,,probe,,,,False,polyester,False,,0.0
+no_gamma,B073G8VWJX,,,,pixel,brown,0.8172097759674134,foreground,False,red,False,0.0,0.0
 no_gamma,B073JJBGNC,gray,,,pixel,white,0.6819012797074955,foreground,False,blue,False,0.0,0.0
 no_gamma,B073NZFTGF,gray,gray,1.0,probe,gray,0.9144575629316106,center_box,False,gray,True,1.0,1.0
 no_gamma,B073P19B2D,black,yellow,0.0,,,,,False,,,,
@@ -476,7 +464,6 @@ no_gamma,B075L9W1BP,yellow,green,0.0,,,,,False,,,,
 no_gamma,B075NR8HWJ,gray,gray,1.0,pixel,gray,0.8311869126348764,foreground,False,gray,True,1.0,1.0
 no_gamma,B075WXBXXD,brown,blue,0.0,,,,,False,,,,
 no_gamma,B075X2Y4HQ,black,,,probe,gray,0.2719367588932806,foreground,False,black,False,0.0,1.0
-no_gamma,B075X33RZK,green,,,probe,,,,False,polyester,False,,0.0
 no_gamma,B075X33T32,gray,gray,1.0,pixel,gray,0.821800694629976,foreground,False,gray,True,1.0,1.0
 no_gamma,B075X5444P,,,,pixel,gray,0.8874411871154542,foreground,False,green,False,0.0,0.0
 no_gamma,B075X5446R,gray,gray,1.0,pixel,gray,0.7252066115702479,foreground,False,gray,True,1.0,1.0
@@ -488,8 +475,6 @@ no_gamma,B0792HCFJR,white,,,probe,,0.480204937121565,foreground,True,gray,False,
 no_gamma,B07B4L9C4P,gray,,,pixel,gray,0.6764091858037579,foreground,False,black,False,1.0,0.0
 no_gamma,B07B4MD54V,blue,white,0.0,,,,,False,,,,
 no_gamma,B07B4MHTG1,white,white,1.0,pixel,white,0.9471899224806202,foreground,False,white,True,1.0,1.0
-no_gamma,B07B4MMTXT,brown,,0.0,probe,,,,False,leather,False,,0.0
-no_gamma,B07B4MN142,brown,,0.0,probe,,,,False,leather,False,,0.0
 no_gamma,B07B4P4M31,gray,gray,1.0,pixel,gray,0.6402781492377642,foreground,False,gray,True,1.0,1.0
 no_gamma,B07B4WH8ZQ,gray,gray,1.0,probe,,0.49431944753842727,center_box,True,gray,False,,1.0
 no_gamma,B07B4WKMXB,yellow,orange,0.0,,,,,False,,,,
@@ -498,7 +483,6 @@ no_gamma,B07B4YY5JS,blue,blue,1.0,probe,,0.5366451325462241,center_box,True,blue
 no_gamma,B07B4ZK8BR,black,,,probe,,0.4967479674796748,foreground,True,brown,False,,0.0
 no_gamma,B07B4ZQXDG,blue,blue,1.0,probe,,0.4250389841835598,center_box,True,blue,False,,1.0
 no_gamma,B07B51JJG8,brown,gray,0.0,probe,,0.45377589663622186,center_box,True,gray,False,,0.0
-no_gamma,B07B78LY2F,gray,,,probe,,,,False,polyester,False,,0.0
 no_gamma,B07B8FJ3ZP,pink,brown,0.0,,,,,False,,,,
 no_gamma,B07B9YS81F,brown,yellow,0.0,,,,,False,,,,
 no_gamma,B07BG4HFD7,purple,,,pixel,pink,0.7994512347218757,foreground,False,purple,False,0.0,1.0
@@ -507,7 +491,6 @@ no_gamma,B07BL227TW,black,black,1.0,pixel,black,0.7977658831743076,foreground,Fa
 no_gamma,B07BL63CN6,red,,,pixel,brown,0.576842594745408,foreground,False,red,False,0.0,1.0
 no_gamma,B07BL6BTJN,gray,gray,1.0,pixel,gray,0.8513291762389236,foreground,False,gray,True,1.0,1.0
 no_gamma,B07BWJMB8Q,green,white,0.0,,,,,False,,,,
-no_gamma,B07BWJMB9F,blue,gray,0.0,probe,,,,False,polyester,False,,0.0
 no_gamma,B07BWLGCB5,brown,green,0.0,,,,,False,,,,
 no_gamma,B07BWMSLVZ,brown,,,pixel,gray,0.5633251833740831,foreground,False,white,False,0.0,0.0
 no_gamma,B07CSY4XG2,black,blue,0.0,,,,,False,,,,
@@ -562,8 +545,6 @@ no_gamma,B07P8STB84,blue,black,0.0,pixel,black,0.7458154924094978,foreground,Fal
 no_gamma,B07PBZL4SK,black,purple,0.0,,,,,False,,,,
 no_gamma,B07PMS5D2D,brown,green,0.0,,,,,False,,,,
 no_gamma,B07PSJ214X,,white,0.0,pixel,white,0.9938775510204082,foreground,False,white,True,0.0,0.0
-no_gamma,B07Q9TDSGD,white,,,probe,,,,False,suede,False,,0.0
-no_gamma,B07QC85YG7,brown,,,probe,,,,False,wood,False,,0.0
 no_gamma,B07QCMBCXJ,,,,pixel,orange,0.6384498809266075,foreground,False,yellow,False,0.0,0.0
 no_gamma,B07QD6ZC6K,blue,blue,1.0,probe,,0.2965025618177768,center_box,True,blue,False,,1.0
 no_gamma,B07QFB4HW7,white,,,probe,gray,0.6845622633103141,center_box,False,blue,False,0.0,0.0
@@ -574,7 +555,6 @@ no_gamma,B07QJLMTP2,,,,pixel,gray,0.6220546654099905,foreground,False,black,Fals
 no_gamma,B07QJXW4JR,,gray,0.0,pixel,gray,0.9345174973488866,foreground,False,gray,True,0.0,0.0
 no_gamma,B07QSC1TBQ,black,white,0.0,,,,,False,,,,
 no_gamma,B07R3TWDTM,,gray,0.0,probe,gray,0.5774461028192371,center_box,False,gray,True,0.0,0.0
-no_gamma,B07R6SHMFP,gray,gray,1.0,probe,gray,0.4898785425101215,foreground,False,gray,True,1.0,1.0
 no_gamma,B07RT5JN33,,brown,0.0,probe,,0.41307080016757436,foreground,True,brown,False,,0.0
 no_gamma,B07SH7J8B7,brown,,,pixel,white,0.6502805236441357,foreground,False,brown,False,0.0,1.0
 no_gamma,B07SSCJKLN,brown,,,probe,gray,0.42434466649364133,foreground,False,black,False,0.0,0.0
@@ -626,7 +606,6 @@ no_gamma,B082KNYKZB,,black,0.0,pixel,black,0.7465397923875432,foreground,False,b
 no_gamma,B082QCPWG3,white,green,0.0,,,,,False,,,,
 no_gamma,B082QDSXMN,white,gray,0.0,pixel,gray,0.6304285303422491,foreground,False,gray,True,0.0,0.0
 no_gamma,B082S89PMR,brown,,,pixel,gray,0.7876951331496787,foreground,False,brown,False,0.0,1.0
-no_gamma,B082VH7S2J,gray,,,probe,,,,False,leather,False,,0.0
 no_gamma,B082VKTV1P,white,,,pixel,gray,0.60552016985138,foreground,False,white,False,0.0,1.0
 no_gamma,B082VLDSGL,brown,brown,1.0,pixel,brown,0.6278208150892557,foreground,False,brown,True,1.0,1.0
 no_gamma,B083546SD4,red,red,1.0,probe,,0.37639724849527084,foreground,True,red,False,,1.0
