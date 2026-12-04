@@ -110,3 +110,8 @@ were. See `honest_limitations.md` §6.
 the *generated* images (`data/sample/images/generated/`) into the results zip,
 but not the imported catalogue, which is reconstructible from ABO via
 `tiger.cli import-abo`. Tracked as `E6`.
+
+## `baselines/` — comparison with existing detection methods
+
+Produced by `tiger_baselines.ipynb` (Kaggle, 2026-12-04) from the `abo/` run's
+saved outputs. See `baselines/README.md` for the protocol, results and caveats.

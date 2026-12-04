@@ -1,0 +1,11 @@
+{
+  "cutoffs": {
+    "0.95": 3248,
+    "0.97": 1939,
+    "0.99": 745
+  },
+  "n_products": 4977,
+  "primary_cutoff": 0.97,
+  "rows_kept": 15190,
+  "rows_total": 24885
+}
