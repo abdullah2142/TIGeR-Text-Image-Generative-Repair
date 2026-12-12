@@ -48,7 +48,7 @@ flowchart TD
     %% Phase 3
     subgraph Phase3 ["Phase 3: The Arbiter (Routing)"]
         LogReg["Logistic Regression Router"]
-        GammaGate{"Gamma Gate (Confidence > 0.40?)"}:::gate
+        GammaGate{"Gamma Gate (Confidence > gamma?)"}:::gate
         RouteSplit{"Route Decision"}:::gate
     end
 
@@ -102,6 +102,9 @@ flowchart TD
     Judge -- "NO (Vetoed)" --> Esc2
 ```
 
+`gamma` is 0.40 in `configs/tiger.yaml`; the reported runs use 0.60 (recorded in
+each `run_manifest.json`).
+
 > The legacy `scripts/*.py` MVP has been deleted. Everything current
 > lives under `tiger/` and is driven by `python -m tiger.cli`.
 
@@ -114,7 +117,7 @@ flowchart TD
 | Arbiter | `tiger/arbiter.py` | calibrated p(E1..E4), γ confidence gate, direction + tier routing, T→V policy gate |
 | Solver | `tiger/solver.py` | structure-safe patch construction, cost-minimal V2T patch, F14-safe T2V candidate pool |
 | Verify | `tiger/verify.py` | per-repair acceptance gates Eq. 27–29 with a measured ε; rollback hook |
-| — | `tiger/repair.py` | the closed loop: apply → verify → accept/reject → re-route (2-pass cap) |
+| — | `tiger/repair.py` | the closed loop: apply → verify → accept/reject → re-diagnose (2-pass cap); a write is kept only if the row ends as "repaired" |
 | — | `tiger/schema.py` | attribute domains Ω_j and constraint set C |
 | — | `tiger/fusion.py` | per-signal precision-floor calibration + quarantine |
 | — | `tiger/encoders.py` | CLIP wrapper with content-hash embedding cache |
@@ -163,37 +166,84 @@ Locked calibration artefacts live in `data/thresholds/`; run outputs in
 `data/outputs/`. All calibration is done on the CALIBRATION product split and
 locked; the REPORT split is never used to fit anything.
 
-## Results (synthetic sample catalogue)
+## Results
 
-Detection, pooled over 5 report seeds, product-level bootstrap CIs:
+All numbers below come from the committed run outputs in
+[`paper_assets/results/`](paper_assets/results/). Intervals are 95%
+product-level bootstrap intervals.
 
-| operating point | Precision | Recall | F1 |
+### Detection (5 report seeds)
+
+| corpus | Precision | Recall | F1 |
 | --- | --- | --- | --- |
-| full (OR-fused signals) | 0.793 | 0.924 | 0.853 |
-| full + fusion (precision floor) | 0.888 | 0.882 | 0.885 |
+| Synthetic catalogue | 0.738 | 0.869 | 0.798 [0.771, 0.826] |
+| ABO (real photography) | 0.719 | 0.661 | 0.689 [0.678, 0.699] |
 
-Per-error-type recall (full): swap_image 0.975 · mutate_text 0.853 ·
-mixed 1.000 · missing_image 1.000. The ablation table (`tiger.cli ablate`)
-shows a CLIP-similarity-only detector catches just **0.27** of text mutations —
-the per-field contrastive probes are what lift that to 0.85.
+The weakest cases on ABO are attribute deletion (recall 0.065), material change
+(0.422) and same-category image swaps (0.430).
 
-**Repair Evaluation (Real-World Data)**
-The repair pipeline was fully validated on 1,500 products from the **Kaggle Fashion Product Images** dataset.
-- The Arbiter's routing logic provided a **+49.4%** improvement in restoration accuracy over random guessing.
-- Generative Fallback (SDXL-Turbo) successfully synthesized missing images for 15 dead-end products.
-- The Independent Verifier blocked semantic "wrong direction" repairs, increasing accuracy by +13.3%.
+### Benchmark comparison (ABO detection)
+
+Every method flags the same share of rows as TIGeR (27.2%). Missing images are
+flagged for every method. The last column drops 1,939 report products whose
+photo is near-identical (cosine >= 0.97) to a calibration photo.
+
+| method | Precision | Recall | F1, all rows | F1, no near-duplicates |
+| --- | --- | --- | --- | --- |
+| *Training-free* | | | | |
+| CLIP similarity | 0.625 | 0.574 | 0.599 | 0.605 |
+| Deep k-NN | 0.629 | 0.578 | 0.603 | 0.594 |
+| Discrepancy | 0.528 | 0.485 | 0.506 | 0.500 |
+| LEMoN, default settings | 0.647 | 0.595 | 0.620 | 0.623 |
+| *Outlier detection on the Sieve's signals* | | | | |
+| LOF | 0.638 | 0.586 | 0.611 | 0.606 |
+| Isolation Forest | 0.674 | 0.620 | 0.646 | 0.643 |
+| *Tuned on labelled errors* | | | | |
+| LEMoN, tuned | 0.699 | 0.643 | 0.670 | 0.669 |
+| **TIGeR Sieve** | **0.719** | **0.661** | **0.689** | **0.678** |
+| *Trained on injected errors* | | | | |
+| Logistic regression, CLIP features | 0.742 | 0.682 | 0.711 | 0.697 |
+| Gradient boosting, CLIP features | 0.752 | 0.691 | 0.720 | 0.697 |
+| Gradient boosting, Sieve signals | 0.750 | 0.689 | 0.718 | 0.718 |
+| MLP, CLIP features | 0.765 | 0.703 | 0.732 | 0.716 |
+| *Trained on catalogue labels* | | | | |
+| Attribute classifiers (Cleanlab-style) | 0.795 | 0.730 | 0.761 | 0.746 |
+
+On a 2,000-row sample of one seed, LLaVA-1.5-7B reaches F1 0.614 at the same
+flag rate, against 0.711 for TIGeR on the same rows.
+
+**Reading it.** TIGeR beats every method that uses no labelled errors. Methods
+trained on labelled data from the catalogue find more errors. Against tuned
+LEMoN the lead is not significant once near-duplicates are removed. LEMoN is
+implemented from its published equations, not the authors' code. This compares
+detection only; there is no external repair benchmark. Protocol and files:
+[`baselines/README.md`](paper_assets/results/baselines/README.md)
+(`tiger_baselines.ipynb`).
+
+### Repair (ABO, seed 7)
+
+| configuration | Repaired | Colour accuracy | Image accuracy |
+| --- | --- | --- | --- |
+| Full system | 191 | 0.519 | 0.433 |
+| No independent verifier | 293 | 0.447 | 0.352 |
+| No gamma gate | 391 | 0.441 | 0.414 |
+| No Arbiter (random routing) | 8 | 0.000 | 0.333 |
+
+**Colour accuracy caveat.** The colour columns above also count rows that got
+only an image swap, so no colour was written. Counting colour repairs only:
+full system 0.569 (41/72), no verifier 0.545 (42/77), no gamma gate 0.566
+(64/113).
+
+This run predates the rollback in `tiger/repair.py`: 27 rows that were written
+in pass 1 and escalated in pass 2 kept the write. They are not counted above.
 
 ## Honest caveats
 
-- **CLIP-based verification is not correctness (F7).** Verify's Eq. 27–29 gates
-  confirm similarity improved; they cannot catch a *wrong-direction* repair that
-  also improves CLIP similarity (reproduced live: a same-category image swap
-  text-patched to match the wrong image, all gates passed). **Cure implemented:**
-  The `IndependentVerifier` (Phase 6.4) hooks into the pipeline via `--independent` (SigLIP) or `--vlm-judge` (Gemini) to check semantic alignment and successfully vetoes this class of error.
-- **material_flip recall is low** on synthetic silhouettes because material is
-  not visible in a flat coloured shape; expected to improve on real photos.
-- **Precision is not 1.000.** The earlier MVP's 1.000 was an artefact of
-  thresholds calibrated on contaminated data (F3); the honest number is ~0.79
-  (0.89 with fusion).
-
-
+- **CLIP-based verification is not correctness (F7).** Verify's Eq. 27-29 gates
+  confirm that similarity improved; they cannot catch a wrong-direction repair
+  that also improves it. `--independent` (SigLIP) or `--vlm-judge` (Gemini)
+  adds a second check, which catches many but not all of these.
+- **Material changes are hard to detect.** Recall is 0.200 on synthetic
+  silhouettes, where material is not visible, and 0.422 on ABO.
+- **Same-category image swaps are the weakest case on real photos** (recall 0.430).
+- **Repair accuracy is modest** (see the table above).
