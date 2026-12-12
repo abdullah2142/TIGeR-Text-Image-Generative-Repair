@@ -15,6 +15,10 @@ Per pass:
   6. accept -> commit to the working set (re-checked next pass);
      reject -> roll back and escalate to the next tier (human).
 
+A write survives only if its row ends as "repaired". A row that was accepted in
+one pass but later escalated (or left unrepaired at the cap) has its earlier
+writes undone, and those log entries are marked "rolled_back".
+
 Everything an accepted or rejected repair touched is written to a provenance
 log (row, pass, action, plan, verdict) enabling rollback/audit (roadmap 4.3).
 """
@@ -39,6 +43,8 @@ from tiger.encoders import ClipEncoder
 from tiger.schema import Schema
 
 TERMINAL_ACTIONS = {"human_review", "dismiss", "acquire_image", "generate_text"}
+# the columns an accepted V2T or T2V repair may write
+REPAIRED_COLUMNS = ("title", "attributes", "canonical_text", "image_path")
 
 
 @dataclass
@@ -74,6 +80,26 @@ def _promote_clean_pending(outcomes: dict[str, "RepairOutcome"], flagged: pd.Dat
             oc.final_status = "repaired"
 
 
+def _rollback_unconfirmed(working: pd.DataFrame, outcomes: dict[str, "RepairOutcome"],
+                          originals: dict[str, dict]) -> None:
+    """Restore every written row that did not end as "repaired".
+
+    An accepted repair is only "pending" until a later pass confirms it. If that
+    pass escalates the row instead, the unconfirmed value must not stay in the
+    catalogue: escalated rows are reported as not repaired.
+    """
+    for row_id, before in originals.items():
+        oc = outcomes[row_id]
+        if oc.final_status == "repaired":
+            continue
+        mask = working["row_id"].astype(str) == row_id
+        for col, value in before.items():
+            working.loc[mask, col] = value
+        for entry in oc.log:
+            if (entry.get("verdict") or {}).get("accepted") and "action" not in entry:
+                entry["rolled_back"] = True
+
+
 def run_repair_cycle(working: pd.DataFrame, encoder: ClipEncoder, schema: Schema,
                      thr: sieve_mod.SieveThresholds, loo_stats: dict,
                      vcal: verify_mod.VerifyCalibration, model: arbiter_mod.ArbiterModel,
@@ -81,6 +107,12 @@ def run_repair_cycle(working: pd.DataFrame, encoder: ClipEncoder, schema: Schema
                      independent=None, generator=None, fusion=None) -> tuple[pd.DataFrame, dict]:
     working = working.reset_index(drop=True).copy()
     outcomes: dict[str, RepairOutcome] = {}
+    originals: dict[str, dict] = {}  # row_id -> values before its first write
+
+    def remember(row_id: str) -> None:
+        if row_id not in originals:
+            row = working.loc[working["row_id"].astype(str) == row_id].iloc[0]
+            originals[row_id] = {c: row[c] for c in REPAIRED_COLUMNS if c in working.columns}
 
     def finalize(row_id: str, status: str, pass_i: int, entry: dict) -> None:
         oc = outcomes.setdefault(row_id, RepairOutcome(row_id, status))
@@ -186,6 +218,7 @@ def run_repair_cycle(working: pd.DataFrame, encoder: ClipEncoder, schema: Schema
                          "estimators_agree": plan.estimators_agree,
                          "verdict": verdict.to_dict()}
                 if verdict.accepted:
+                    remember(row_id)
                     working.loc[working["row_id"].astype(str) == row_id,
                                 ["title", "attributes", "canonical_text"]] = \
                         [pr.title, json.dumps(pr.attrs, ensure_ascii=False), pr.canonical_text]
@@ -223,6 +256,7 @@ def run_repair_cycle(working: pd.DataFrame, encoder: ClipEncoder, schema: Schema
                          "candidate_product": plan.candidate_product_id,
                          "verdict": verdict.to_dict()}
                 if verdict.accepted:
+                    remember(row_id)
                     working.loc[working["row_id"].astype(str) == row_id, "image_path"] = \
                         plan.candidate_image_path
                     oc = outcomes.setdefault(row_id, RepairOutcome(row_id, "pending"))
@@ -252,6 +286,8 @@ def run_repair_cycle(working: pd.DataFrame, encoder: ClipEncoder, schema: Schema
     for row_id in list(outcomes):
         if outcomes[row_id].final_status == "pending":
             outcomes[row_id].final_status = "unrepaired"
+
+    _rollback_unconfirmed(working, outcomes, originals)
 
     summary = {
         "n_products": int(working["product_id"].nunique()) if "product_id" in working else len(working),
