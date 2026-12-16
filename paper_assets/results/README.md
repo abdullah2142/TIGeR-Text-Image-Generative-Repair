@@ -29,8 +29,18 @@ synthetic catalogue. Seeds 7–11 for the noise sweep, 1007–1014 for calibrati
 
 ## `abo/` — repair numbers
 
-Produced by `tiger_abo_corrected_run.ipynb` on the two ABO verticals. The
-committed copy is the **2026-09-14 run**, the first with the routing fixes
+Produced by `tiger_abo_corrected_run.ipynb` on the two ABO verticals.
+
+**Current files: the 2026-10-21 run** (after `D20`), the one the paper reports,
+re-scored on 2026-12-15. Colour and attribute accuracy now count only rows whose
+colour a repair wrote (`written_fields` in `tiger/eval/repair_ablation.py`);
+before, rows repaired by an image swap alone were scored as wrong colour
+repairs. Full system 0.569 (41/72, was 0.519 on 41/79), no independent verifier
+0.545 (42/77), no gamma gate 0.566 (64/113), no Arbiter 0/1. Repair counts and
+image accuracy did not change. `v2t_estimator_diagnostics.csv` no longer lists
+those image-only rows; every pixel, probe and agreement count is unchanged.
+
+The history below is of earlier runs. The 2026-09-14 run was the first with the routing fixes
 (`D14` dismiss guard, `D15` title check, `B9` decline-vs-disagree) on top of the
 rebuilt colour estimator. It supersedes the 2026-09-13 run.
 

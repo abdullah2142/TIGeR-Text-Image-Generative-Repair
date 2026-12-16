@@ -224,15 +224,15 @@ detection only; there is no external repair benchmark. Protocol and files:
 
 | configuration | Repaired | Colour accuracy | Image accuracy |
 | --- | --- | --- | --- |
-| Full system | 191 | 0.519 | 0.433 |
-| No independent verifier | 293 | 0.447 | 0.352 |
-| No gamma gate | 391 | 0.441 | 0.414 |
-| No Arbiter (random routing) | 8 | 0.000 | 0.333 |
+| Full system | 191 | 0.569 (41/72) | 0.433 (42/97) |
+| No independent verifier | 293 | 0.545 (42/77) | 0.352 (70/199) |
+| No gamma gate | 391 | 0.566 (64/113) | 0.414 (98/237) |
+| No Arbiter (random routing) | 8 | 0.000 (0/1) | 0.333 (2/6) |
 
-**Colour accuracy caveat.** The colour columns above also count rows that got
-only an image swap, so no colour was written. Counting colour repairs only:
-full system 0.569 (41/72), no verifier 0.545 (42/77), no gamma gate 0.566
-(64/113).
+Colour accuracy counts only rows whose colour a repair wrote. Until 2026-12-15
+it also counted rows repaired by an image swap alone (full system 41/79 =
+0.519). The committed files were re-scored from the saved run; nothing was
+re-run, because only the scoring changed.
 
 This run predates the rollback in `tiger/repair.py`: 27 rows that were written
 in pass 1 and escalated in pass 2 kept the write. They are not counted above.

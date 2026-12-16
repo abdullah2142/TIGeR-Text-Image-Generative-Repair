@@ -85,6 +85,20 @@ def image_provenance(noisy_df: pd.DataFrame, truth_attrs: dict, truth_image: dic
     return depicts
 
 
+def written_fields(before_attrs, after_attrs) -> set[str]:
+    """Attribute fields whose value differs between the noisy row and the final row.
+
+    Restoration accuracy is scored only over these. A row repaired by an image
+    swap alone wrote no attribute: its declared colour is the one the injector
+    left, so counting it would score a repair that was never made. The ABO
+    seed-7 run had 7 such rows in the colour denominator (41/79 instead of
+    41/72). A V2T patch always changes the value it writes (the Solver skips
+    no-op patches), so a changed field is exactly a written field.
+    """
+    b, a = text_views.parse_attrs(before_attrs), text_views.parse_attrs(after_attrs)
+    return {f for f in set(a) | set(b) if str(a.get(f, "")) != str(b.get(f, ""))}
+
+
 class DummyArbiter(arbiter_mod.ArbiterModel):
     """Routes at random: the "no trained classifier" baseline.
 
@@ -201,6 +215,9 @@ def run_repair_ablations(noisy_df: pd.DataFrame, enc: ClipEncoder, schema: Schem
     # colour-only view, retained so the existing CSV schema keeps working
     truth_color = {rid: v["color"] for rid, v in truth_attrs.items() if "color" in v}
     depicts = image_provenance(noisy_df, truth_attrs, truth_image)
+    # each row's attributes before repair, to tell which fields a repair wrote
+    attrs_before = (noisy_df.assign(row_id=noisy_df["row_id"].astype(str))
+                    .drop_duplicates("row_id").set_index("row_id")["attributes"])
 
     def _evaluate_run(report: dict, final_df: pd.DataFrame,
                       config_name: str = "") -> tuple[dict, list[dict]]:
@@ -224,12 +241,22 @@ def run_repair_ablations(noisy_df: pd.DataFrame, enc: ClipEncoder, schema: Schem
         acquire_c = by_status.get("acquire_image", 0)
         unrepaired_c = by_status.get("unrepaired", 0)
 
+        def _cell(rid: str, col: str):
+            v = after.at[rid, col]
+            return v.iloc[0] if isinstance(v, pd.Series) else v
+
+        def _attrs_of(rid: str) -> dict:
+            return text_views.parse_attrs(_cell(rid, "attributes"))
+
+        def _written(rid: str) -> set[str]:
+            return written_fields(attrs_before.get(rid), _cell(rid, "attributes"))
+
         for rid, oc in report["outcomes"].items():
             if oc["final_status"] == "repaired" and rid in truth_color:
+                if "color" not in _written(rid):
+                    continue  # no colour was written (e.g. an image-only repair)
                 import json as _json
-                attrs_str = after.at[rid, "attributes"]
-                if isinstance(attrs_str, pd.Series):
-                    attrs_str = attrs_str.iloc[0]
+                attrs_str = _cell(rid, "attributes")
                 new_color = str(_json.loads(attrs_str).get("color", ""))
                 truth = truth_color[rid]
                 ok = int(new_color == truth)
@@ -287,21 +314,16 @@ def run_repair_ablations(noisy_df: pd.DataFrame, enc: ClipEncoder, schema: Schem
                     "probe_correct": (int(bv == truth) if bv else None),
                 })
 
-        def _attrs_of(rid: str) -> dict:
-            a = after.at[rid, "attributes"]
-            return text_views.parse_attrs(a.iloc[0] if isinstance(a, pd.Series) else a)
-
-        def _cell(rid: str, col: str):
-            v = after.at[rid, col]
-            return v.iloc[0] if isinstance(v, pd.Series) else v
-
         # ---- attribute restoration across every audited field (A5) ----
+        # scored only for fields the repair wrote, like colour accuracy above
         per_field: dict[str, dict[str, int]] = {}
         for rid, oc in report["outcomes"].items():
             if oc["final_status"] != "repaired" or rid not in truth_attrs:
                 continue
-            got = _attrs_of(rid)
+            got, written = _attrs_of(rid), _written(rid)
             for fld, truth in truth_attrs[rid].items():
+                if fld not in written:
+                    continue
                 b = per_field.setdefault(fld, {"correct": 0, "n": 0})
                 b["n"] += 1
                 b["correct"] += int(str(got.get(fld, "")) == str(truth))
