@@ -1,0 +1,14 @@
+{
+  "seed": 7,
+  "flagged_records": 1317,
+  "tiger_colour_changes": 94,
+  "near_duplicate_records": 470,
+  "methods": [
+    "TIGeR",
+    "Zero-shot probe (no routing, no checks)",
+    "Trained classifier (argmax)",
+    "Trained classifier (confident learning)",
+    "LLaVA-1.5-7B (zero-shot)"
+  ],
+  "llava": "llava-hf/llava-1.5-7b-hf"
+}

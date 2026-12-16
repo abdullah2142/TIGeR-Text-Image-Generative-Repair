@@ -1,0 +1,6 @@
+method,changes,correct fixes,harmful,unscorable,precision,net,harm: image swapped (wrong side),harm: clean record,harm: wrong value,harm: other,precision 95% CI
+TIGeR,0,0,0,0,0.0,0,0,0,0,0,
+"Zero-shot probe (no routing, no checks)",282,8,256,18,0.030303030303030304,-248,119,70,9,58,"[0.011, 0.053]"
+Trained classifier (argmax),229,6,74,149,0.075,-68,56,3,0,15,"[0.025, 0.138]"
+Trained classifier (confident learning),113,8,96,9,0.07692307692307693,-88,69,10,0,17,"[0.029, 0.135]"
+LLaVA-1.5-7B (zero-shot),261,8,117,136,0.064,-109,35,44,3,35,"[0.024, 0.112]"

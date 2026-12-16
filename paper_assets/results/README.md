@@ -125,3 +125,12 @@ but not the imported catalogue, which is reconstructible from ABO via
 
 Produced by `tiger_baselines.ipynb` (Kaggle, 2026-12-04) from the `abo/` run's
 saved outputs. See `baselines/README.md` for the protocol, results and caveats.
+
+## `repair_comparison/` — comparison with existing text-repair methods
+
+Produced by `tiger_repair_comparison.ipynb` (Kaggle, 2026-12-16,
+https://www.kaggle.com/code/namareshakibangkon/tiger-repair-comparison) from the
+`abo/` run's saved outputs. It compares TIGeR's colour and material repairs on
+the 1,317 records flagged in report seed 7 with the zero-shot probe, a trained
+classifier (argmax and confident learning) and LLaVA-1.5-7B. See
+`repair_comparison/README.md` for the protocol, results and caveats.
