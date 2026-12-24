@@ -85,11 +85,12 @@ reports all five outcome statuses rather than two (`E8`), and the estimator
 report captures `B6`'s disagreement escalations rather than silently dropping
 them (766 rows here, against 289 before that fix).
 
-`arbiter_calibration.json` is derived rather than emitted by the run: it is the
-`D1` calibration check on holdout seed 1014 (ECE, the signed gap at γ, per-class
-recall) for the shipped balanced router and for an unbalanced refit on the same
-seeds. `train-arbiter` now writes the same measurement into the model file as
-`calibration_holdout` on every run.
+The router's calibration (the `D1` check on holdout seed 1014: accuracy, ECE,
+the signed gap at γ, per-class ECE) is written by `train-arbiter` into
+`thresholds/tiger_arbiter_model.json` as `training_meta.calibration_holdout`;
+the paper's calibration numbers come from there (1,318 rows, accuracy 60.2%,
+ECE 0.027). The hand-derived `arbiter_calibration.json` from the 2026-09-13 run
+(1,653 rows) was removed on 2026-12-24 so the two could not be confused.
 
 ## These predate the colour estimator's repair
 

@@ -62,7 +62,7 @@ TIGeR also replaced the image on 86 of the 472 image-swapped records (18.2%).
 `../abo/repair_ablations_summary.csv` are colour patches on records with an
 injected colour fault, and they count as wrong the 18 patches on records where
 the injector added a colour to an empty field. Here every one of TIGeR's 94
-colour changes counts, including 22 on clean or image-swapped records, and
+colour changes counts, including 22 on records without an injected colour fault (12 image-swapped, 8 clean, 2 with other faults), and
 those 18 are unscorable: 41 / (94 − 18) = 41/76.
 
 **Caveats.** One seed. The classifiers were trained on clean calibration
