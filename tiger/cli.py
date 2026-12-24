@@ -575,6 +575,63 @@ def cmd_ablate_repair(cfg: dict, args) -> None:
         print(f"wrote {diag_csv}")
 
 
+def cmd_routing_experiments(cfg: dict, args) -> None:
+    """Perfect router, fair random router and gamma sweep, on all rows."""
+    from tiger import arbiter as arbiter_mod
+    from tiger import verify as verify_mod
+    from tiger.eval import routing_experiments as rx
+
+    schema = load_schema(ROOT / cfg["data"]["schema"])
+    p = _paths(cfg)
+    thr_dir = ROOT / "data/thresholds"
+    thr = sieve_mod.SieveThresholds.from_json(
+        (thr_dir / "tiger_locked_thresholds.json").read_text(encoding="utf-8"))
+    loo_stats = json.loads((thr_dir / "tiger_loo_calibration.json").read_text(encoding="utf-8"))
+    vcal = verify_mod.load_calibration(thr_dir / "tiger_verify_calibration.json")
+    model = arbiter_mod.ArbiterModel.from_json(
+        (thr_dir / "tiger_arbiter_model.json").read_text(encoding="utf-8"))
+
+    # The router's held-out noise seed, so gamma is not chosen on rows it was fitted to.
+    holdout = int(model.training_meta["holdout_seed"])
+    tags = {"calibration": _tag("calibration", holdout),
+            "report": _tag("report", _resolve_seed(cfg, args))}
+    frames = {}
+    for split, tag in tags.items():
+        noisy_path = p["processed"] / f"noisy_report_{tag}.parquet"
+        audit_path = p["processed"] / f"noise_audit_{tag}.csv"
+        if not (noisy_path.exists() and audit_path.exists()):
+            step = "train-arbiter" if split == "calibration" else "noise"
+            raise FileNotFoundError(f"{noisy_path.name} or its audit is missing; run `{step}` first")
+        frames[split] = (pd.read_parquet(noisy_path), pd.read_csv(audit_path))
+
+    enc = _encoder(cfg)
+    independent = None
+    iv_name = cfg.get("models", {}).get("independent_verifier", "")
+    if args.independent and iv_name:
+        iv_enc = ClipEncoder(iv_name, device=resolve_device(cfg["models"].get("device", "cpu")),
+                             batch_size=int(cfg["models"].get("batch_size", 32)),
+                             cache_dir=p["cache"])
+        independent = verify_mod.IndependentVerifier(iv_enc, schema)
+
+    p["outputs"].mkdir(parents=True, exist_ok=True)
+    titles = {"calibration": "CALIBRATION split: choose gamma from this table",
+              "report": "REPORT split: report these numbers, do not choose gamma from them"}
+    tables, saved = [], {}
+    for split, (noisy, audit) in frames.items():
+        results = rx.run_split(noisy, audit, split, model, enc, schema, thr, loo_stats, vcal, cfg,
+                               ROOT, independent=independent,
+                               fusion=_load_fusion(getattr(args, "fusion", False)),
+                               random_seeds=rx.RANDOM_SEEDS if split == "report" else ())
+        print(rx.format_table(results, titles[split]))
+        tables.append(rx.to_frame(results))
+        saved[split] = results
+        # written after each split, so a session that dies keeps the first one
+        (p["outputs"] / "routing_experiments.json").write_text(
+            json.dumps(saved, indent=2, default=float), encoding="utf-8")
+        pd.concat(tables).to_csv(p["outputs"] / "routing_experiments.csv", index=False)
+    print(f"\nwrote routing_experiments.json and routing_experiments.csv to {p['outputs']}")
+
+
 def cmd_repair(cfg: dict, args) -> None:
     """Phase 2.5: end-to-end detect->diagnose->route->plan->apply->verify cycle."""
     import numpy as np
@@ -813,7 +870,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="tiger")
     ap.add_argument("command", choices=["synthgen", "import-fashion", "import-abo", "noise", "calibrate", "detect", "evaluate",
                                         "analyze", "train-arbiter", "route", "repair", "sweep",
-                                        "calibrate-fusion", "ablate", "ablate-repair", "compare-encoders", "generate",
+                                        "calibrate-fusion", "ablate", "ablate-repair", "routing-experiments",
+                                        "compare-encoders", "generate",
                                         "qualitative-grid"])
     ap.add_argument("--config", default="configs/tiger.yaml")
     ap.add_argument("--source", type=str, help="source directory for the import-fashion command")
@@ -829,7 +887,8 @@ def main() -> None:
     ap.add_argument("--output", type=str, help="output path for the standalone generate command")
     ap.add_argument("--seed", type=int, default=None, help="noise seed override")
     ap.add_argument("--seeds", default="7,8,9,10,11", help="sweep: comma-separated noise seeds")
-    ap.add_argument("--sample", type=int, default=None, help="ablate-repair: number of noisy items to sample (default: all)")
+    ap.add_argument("--sample", type=int, default=None, help="ablate-repair: quick check on this many corrupted rows plus "
+                         "twice as many clean ones (default: every row)")
     ap.add_argument("--max-rows", type=int, default=6,
                     help="qualitative-grid: how many repaired rows to show (default 6)")
     ap.add_argument("--split", default="report", choices=["report", "calibration"])
@@ -884,6 +943,7 @@ def main() -> None:
         "calibrate-fusion": cmd_calibrate_fusion,
         "ablate": cmd_ablate,
         "ablate-repair": cmd_ablate_repair,
+        "routing-experiments": cmd_routing_experiments,
         "compare-encoders": cmd_compare_encoders,
         "generate": cmd_generate,
         "qualitative-grid": cmd_qualitative_grid,

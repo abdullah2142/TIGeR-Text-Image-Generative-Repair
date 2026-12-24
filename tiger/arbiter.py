@@ -110,6 +110,10 @@ class ArbiterModel:
         p = e / e.sum()
         return {c: float(v) for c, v in zip(self.classes, p)}
 
+    def proba_for(self, ev: dict) -> dict[str, float]:
+        """Class probabilities for one evidence record; route() calls this."""
+        return self.predict_proba(featurize(ev))
+
     def to_json(self) -> str:
         return json.dumps(self.__dict__, indent=2)
 
@@ -279,7 +283,7 @@ def route(ev: dict, model: ArbiterModel, cfg: dict) -> Route:
         return Route(row_id, {}, "E1", "V2T", "generate_text", 2,
                      "missing text: V2T generation tier")
 
-    probs = model.predict_proba(featurize(ev))
+    probs = model.proba_for(ev)
     top = max(probs, key=probs.get)
     p_top = probs[top]
 

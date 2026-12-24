@@ -3,8 +3,8 @@
 This runs the full repair cycle under different configurations to prove the
 necessity of the repair-side components (Arbiter, VLM Judge, Generative Fallback, Gamma Gate).
 
-To keep runtime manageable on Kaggle, this defaults to running on a small random
-subset of the noisy dataset.
+By default it runs on every row of the noisy split. Pass a sample size to run a
+quick check on that many corrupted rows plus twice as many clean ones.
 """
 
 from __future__ import annotations
@@ -179,15 +179,19 @@ def run_repair_ablations(noisy_df: pd.DataFrame, enc: ClipEncoder, schema: Schem
     involved in any reported number. The row is now named for what it ablates.
     """
     
-    # 1. Sample the dataset intelligently: grab ALL corrupted rows + some clean
-    #    context rows so the repair pipeline has real material to work with.
-    #    The old code sampled randomly and grabbed mostly clean rows.
-    if "noise_label" in noisy_df.columns:
+    # 1. With no sample size, use every row. This used to keep the 2:1 cap on
+    #    clean rows even for a full run, which left 549 clean ABO rows out.
+    #    A sample takes corrupted rows plus twice as many clean ones, because a
+    #    plain random sample is mostly clean rows.
+    if sample_size is None:
+        noisy_sample = noisy_df.reset_index(drop=True)
+        print(f"  Using all {len(noisy_sample)} rows")
+    elif "noise_label" in noisy_df.columns:
         noisy_rows = noisy_df[noisy_df["noise_label"] != "clean"]
         clean_rows = noisy_df[noisy_df["noise_label"] == "clean"]
         
         # Take up to sample_size corrupted rows
-        n_noisy = len(noisy_rows) if sample_size is None else min(sample_size, len(noisy_rows))
+        n_noisy = min(sample_size, len(noisy_rows))
         sampled_noisy = noisy_rows.sample(n=n_noisy, random_state=42)
         
         # Pad with clean rows so the Sieve has context (clean neighbours)
@@ -198,10 +202,7 @@ def run_repair_ablations(noisy_df: pd.DataFrame, enc: ClipEncoder, schema: Schem
         noisy_sample = pd.concat([sampled_noisy, sampled_clean], ignore_index=True)
         print(f"  Sampled {n_noisy} corrupted + {n_clean} clean = {len(noisy_sample)} total rows")
     else:
-        if sample_size is None:
-            noisy_sample = noisy_df.copy()
-        else:
-            noisy_sample = noisy_df.sample(n=min(sample_size * 3, len(noisy_df)), random_state=42).reset_index(drop=True)
+        noisy_sample = noisy_df.sample(n=min(sample_size * 3, len(noisy_df)), random_state=42).reset_index(drop=True)
         print(f"  Sampled {len(noisy_sample)} rows (no noise_label column found)")
     
     # Build ground-truth lookup from the noise audit log

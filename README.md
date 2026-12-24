@@ -160,6 +160,8 @@ python -m tiger.cli repair --seed 7 --independent # full closed-loop repair + Si
 
 python -m tiger.cli sweep              # 5-seed detection metrics with product-level CIs
 python -m tiger.cli ablate             # baselines + ablations table
+python -m tiger.cli ablate-repair --independent       # repair ablation, on every row
+python -m tiger.cli routing-experiments --independent # perfect / random router, gamma sweep
 ```
 
 Locked calibration artefacts live in `data/thresholds/`; run outputs in
