@@ -114,3 +114,17 @@ def test_ablation_uses_every_row_unless_a_sample_is_asked_for(monkeypatch, tmp_p
     RA.run_repair_ablations(frame, None, None, None, {}, None, _model(), CFG, tmp_path,
                             sample_size=sample_size)
     assert {len(f) for f, _, _ in calls} == {expected}
+
+
+def test_a_colour_injected_into_an_empty_field_is_not_scored():
+    """The declared colour is then the fault itself, so the true one is unknown."""
+    before = pd.DataFrame([
+        {"row_id": rid, "product_id": rid, "category": "chair", "noise_label": label,
+         "attributes": json.dumps({"color": "pink"}), "image_path": f"{rid}.jpg"}
+        for rid, label in (("flip", "mutate_text"), ("mixed", "mixed"))])
+    after = before.assign(attributes=json.dumps({"color": "white"}))
+    log = [{"direction": "V2T", "estimators_agree": True}]
+    report = {"outcomes": {r: {"final_status": "repaired", "log": log} for r in ("flip", "mixed")}}
+    # what truth_from_audit returns when the old colour was blank
+    s = RX.summarise(RX.score_rows(report, after, before, {"flip": {"color": ""}}, {"mixed": "o.jpg"}))
+    assert (s["color_written"], s["color_scored"]) == (2, 0)

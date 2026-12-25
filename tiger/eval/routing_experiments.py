@@ -90,7 +90,12 @@ def score_rows(report: dict, final_df: pd.DataFrame, noisy_df: pd.DataFrame,
                "image_written": False, "image_ok": None, "side_ok": None}
         if oc["final_status"] == "repaired":
             old_attrs = text_views.parse_attrs(before.at[rid, "attributes"])
-            true_color = str(truth_attrs.get(rid, {}).get("color") or old_attrs.get("color") or "")
+            declared = str(old_attrs.get("color") or "")
+            known = str(truth_attrs.get(rid, {}).get("color") or "")
+            # When the injector set the colour, the declared one is the fault, not
+            # the truth. If the field was empty before, the true colour is unknown.
+            injected = "color" in truth_attrs.get(rid, {}) or label == "mixed"
+            true_color = known if injected else declared
             text = [e for e in oc["log"] if e.get("direction") == "V2T"]
             image = [e for e in oc["log"] if e.get("direction") == "T2V"]
             if text:
@@ -102,7 +107,8 @@ def score_rows(report: dict, final_df: pd.DataFrame, noisy_df: pd.DataFrame,
             if image:
                 row["image_written"] = True
                 installed = depicts.get(str(after.at[rid, "image_path"]))
-                row["image_ok"] = installed == (str(before.at[rid, "category"]), true_color)
+                # same rule as repair_ablation: with no known colour, use the declared one
+                row["image_ok"] = installed == (str(before.at[rid, "category"]), known or declared)
             row["side_ok"] = ((not text or label in TEXT_FAULTS)
                               and (not image or label in IMAGE_FAULTS))
         rows.append(row)
