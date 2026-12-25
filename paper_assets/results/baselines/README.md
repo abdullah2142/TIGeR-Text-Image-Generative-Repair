@@ -1,7 +1,8 @@
 # Baseline comparison (ABO detection)
 
 Produced by `tiger_baselines.ipynb` on Kaggle (2026-12-04), from the saved
-outputs of the 2026-10-21 post-D20 ABO run (`../abo/`). TIGeR itself is not
+outputs of the 2026-10-21 ABO run. The 2026-12-25 run now in `../abo/` has
+identical detection results, so this comparison still holds. TIGeR itself is not
 re-run: its flags come from that run, and the baselines are scored on the same
 report rows (seeds 7–11, 24,885 rows).
 

@@ -218,26 +218,57 @@ flag rate, against 0.711 for TIGeR on the same rows.
 trained on labelled data from the catalogue find more errors. Against tuned
 LEMoN the lead is not significant once near-duplicates are removed. LEMoN is
 implemented from its published equations, not the authors' code. This compares
-detection only; there is no external repair benchmark. Protocol and files:
+detection only; repair is compared below. Protocol and files:
 [`baselines/README.md`](paper_assets/results/baselines/README.md)
 (`tiger_baselines.ipynb`).
 
 ### Repair (ABO, seed 7)
 
-| configuration | Repaired | Colour accuracy | Image accuracy |
+From the 2026-12-25 run, on all 4,977 report records. The Sieve flags 1,381 of
+them (377 are clean): 195 are repaired, 1,136 go to a person, and 50 have no
+image. Accuracy counts committed repairs only.
+
+| Configuration | Repaired | On the right side | Clean records changed | Colour accuracy | Image accuracy |
+| --- | --- | --- | --- | --- | --- |
+| **Full system** (gate at 0.60) | 195 | 86.7% | 13 | 0.525 (42/80) | 0.531 (51/96) |
+| No SigLIP check | 297 | – | – | – | 0.424 (84/198) |
+| Learned router, no gate | 408 | 83.8% | 36 | 0.456 (62/136) | 0.478 (120/251) |
+| Random router, no gate (3 seeds) | 285 | 58.4% | 52 | 0.349 (51/146) | 0.430 (300/697) |
+| Perfect router, no gate | 389 | 100% | 0 | 0.712 (74/104) | 0.521 (135/259) |
+
+"On the right side" means the repair changed the side (text or image) that was
+actually wrong. The full system writes 99 colours; 19 are not scored because the
+listing had no colour before the error was injected. A dash means the run did
+not record that value. For the random router, repaired and clean are averages
+over the seeds and the rest is pooled.
+
+- **SigLIP check.** The 102 extra image repairs written without it are correct
+  32.4% of the time, against 53.1% with it (Fisher's exact test, p = 0.004).
+- **Routing.** The learned router clearly beats random at choosing the side
+  (p < 0.001). Perfect routing would fix many colours but barely helps images,
+  where the choice of replacement is the limit.
+- **Gate.** It cuts changed clean records from 36 to 13 (p = 0.001). It does not
+  reliably make the written values better: image accuracy rises with the gate on
+  the report split but falls on the calibration split (0.353 at 0.60).
+
+Files: [`abo/`](paper_assets/results/abo/), including the gate sweep in
+`routing_experiments.csv`.
+
+### Comparison with other repair methods (ABO colours, seed 7)
+
+Every method gets the same 1,381 flagged records. TIGeR makes 99 colour changes,
+so each other method is judged on its 99 most confident ones.
+
+| Method | Precision, 99 changes | Precision, 54 changes, no near-duplicates | Clean records whose text was changed |
 | --- | --- | --- | --- |
-| Full system | 191 | 0.569 (41/72) | 0.433 (42/97) |
-| No independent verifier | 293 | 0.545 (42/77) | 0.352 (70/199) |
-| No gamma gate | 391 | 0.566 (64/113) | 0.414 (98/237) |
-| No Arbiter (random routing) | 8 | 0.000 (0/1) | 0.333 (2/6) |
+| Zero-shot probe | 0.341 | 0.348 | 96.8% |
+| Classifier, argmax | 0.351 | 0.425 | 78.8% |
+| Classifier, confident learning | 0.337 | 0.404 | 62.6% |
+| LLaVA-1.5-7B | 0.372 | 0.383 | 93.4% |
+| **TIGeR** | **0.525** | **0.651** | **2.9%** |
 
-Colour accuracy counts only rows whose colour a repair wrote. Until 2026-12-15
-it also counted rows repaired by an image swap alone (full system 41/79 =
-0.519). The committed files were re-scored from the saved run; nothing was
-re-run, because only the scoring changed.
-
-This run predates the rollback in `tiger/repair.py`: 27 rows that were written
-in pass 1 and escalated in pass 2 kept the write. They are not counted above.
+The lead over LLaVA at 99 changes is only just significant. Details:
+[`repair_comparison/README.md`](paper_assets/results/repair_comparison/README.md).
 
 ## Honest caveats
 

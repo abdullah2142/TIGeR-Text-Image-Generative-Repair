@@ -20,6 +20,7 @@ B000W8TLN2,color_flip,chair,pink,multicolour,,,True,colour fault,repaired,False,
 B00104AM9Y,mixed_swap_color,chair,black,,wood,wood,True,image + colour fault,escalated,False,False,True
 B0010SQGLI,swap_image,chair,red,red,,,True,image swapped,escalated,False,False,False
 B0010SUIRQ,missing_image,chair,,,,,False,other fault,acquire_image,False,False,False
+B001AY1I2E,clean,sofa,green,green,,,True,clean record,escalated,False,False,False
 B001BQ7546,swap_image,table,,,wood,wood,True,image swapped,escalated,False,False,False
 B001BQ8J2S,swap_image,table,,,glass,glass,True,image swapped,escalated,False,False,True
 B001CD1GGG,clean,lamp,gray,gray,metal,metal,True,clean record,escalated,False,False,False
@@ -40,13 +41,17 @@ B00433SL2Y,swap_image,earring,,,,,True,image swapped,escalated,False,False,False
 B0043RTN3G,material_flip,ring,,,plastic,,True,material fault,escalated,False,False,False
 B0044WVAAY,swap_image_same_category,necklace,yellow,yellow,metal,metal,True,image swapped,repaired,False,True,False
 B004775246,swap_image_same_category,necklace,white,white,metal,metal,True,image swapped,escalated,False,False,True
+B004GEB9HO,clean,necklace,white,white,,,True,clean record,escalated,False,False,False
+B004RLU3DM,clean,earring,white,white,,,True,clean record,escalated,False,False,False
 B004RLU490,clean,earring,red,red,metal,metal,True,clean record,escalated,False,False,False
 B005GD3684,material_flip,necklace,white,white,wool,metal,True,material fault,escalated,False,False,False
 B005GD3I3C,color_flip,necklace,green,blue,metal,metal,True,colour fault,escalated,False,False,False
 B005GD4KIY,mixed_swap_color,necklace,black,red,metal,metal,True,image + colour fault,escalated,False,False,True
 B005GD4OIA,clean,necklace,blue,blue,metal,metal,True,clean record,escalated,False,False,False
 B005GD4S9U,clean,necklace,green,green,metal,metal,True,clean record,escalated,False,False,False
+B005GD4UE8,clean,necklace,white,white,,,True,clean record,escalated,False,False,False
 B005GD4Y3K,swap_image_same_category,necklace,green,green,metal,metal,True,image swapped,repaired,False,True,True
+B005GDRWVQ,clean,necklace,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
 B005GT0ERO,clean,necklace,red,red,metal,metal,True,clean record,escalated,False,False,False
 B005GT0F0A,clean,necklace,purple,purple,metal,metal,True,clean record,escalated,False,False,False
 B005GT0F14,clean,necklace,blue,blue,metal,metal,True,clean record,escalated,False,False,False
@@ -54,7 +59,9 @@ B005GT0G4U,swap_image,necklace,white,white,metal,metal,True,image swapped,escala
 B005J9K7E6,swap_image,ring,white,white,,,True,image swapped,escalated,False,False,False
 B005P3255K,swap_image,ring,white,white,,,True,image swapped,escalated,False,False,False
 B0069GO032,swap_image,earring,gray,gray,metal,metal,True,image swapped,escalated,False,False,True
+B006A06JZO,clean,earring,white,white,,,True,clean record,escalated,False,False,False
 B006A06O4K,mixed_swap_color,earring,brown,white,metal,metal,True,image + colour fault,escalated,False,False,True
+B006A06PXK,clean,earring,white,white,,,True,clean record,escalated,False,False,False
 B006A0732C,clean,earring,white,white,metal,metal,True,clean record,escalated,False,False,False
 B006A0APSQ,clean,earring,white,white,metal,metal,True,clean record,escalated,False,False,False
 B00796T5Z4,mixed_swap_color,chair,blue,,plastic,plastic,True,image + colour fault,repaired,True,False,False
@@ -110,12 +117,14 @@ B00JNC6RHG,clean,earring,red,red,,,True,clean record,escalated,False,False,False
 B00JNC6RKI,clean,earring,purple,purple,metal,metal,True,clean record,escalated,False,False,False
 B00JNC6SFM,clean,earring,red,red,,,True,clean record,escalated,False,False,False
 B00JNC6WGC,swap_image,earring,,,,,True,image swapped,escalated,False,False,False
+B00JNC6WGW,clean,earring,blue,blue,,,True,clean record,escalated,False,False,False
 B00JQB1IBO,swap_image_same_category,earring,red,red,,,True,image swapped,escalated,False,False,False
 B00JQB1JNG,clean,earring,red,red,,,True,clean record,escalated,False,False,False
 B00L7PIU04,swap_image,earring,gray,gray,metal,metal,True,image swapped,escalated,False,False,True
 B00L7PIWHK,clean,necklace,gray,gray,,,True,clean record,escalated,False,False,False
 B00L7PIX7Y,swap_image,necklace,gray,gray,metal,metal,True,image swapped,escalated,False,False,False
 B00L7Q21L2,clean,necklace,gray,gray,,,True,clean record,escalated,False,False,True
+B00L7Q29UK,clean,earring,gray,gray,,,True,clean record,escalated,False,False,True
 B00LPG5VZW,swap_image,earring,green,green,metal,metal,True,image swapped,escalated,False,False,False
 B00M1QCMV6,swap_image,necklace,gray,gray,metal,metal,True,image swapped,escalated,False,False,True
 B00MCK2SQ0,title_contradiction,ring,gray,gray,metal,metal,True,other fault,escalated,False,False,True
@@ -134,10 +143,12 @@ B00NFSCY9Y,swap_image_same_category,earring,pink,pink,,,True,image swapped,escal
 B00NFSDE4I,swap_image,earring,pink,pink,metal,metal,True,image swapped,escalated,False,False,True
 B00NFSDMLS,color_flip,necklace,purple,yellow,metal,metal,True,colour fault,escalated,False,False,True
 B00NFSDPUG,swap_image,necklace,yellow,yellow,,,True,image swapped,repaired,True,False,False
+B00NFSDSIK,clean,ring,pink,pink,metal,metal,True,clean record,escalated,False,False,False
 B00NFSDSJY,swap_image,earring,yellow,yellow,,,True,image swapped,repaired,True,False,False
 B00NFSDXWQ,clean,ring,white,white,,,True,clean record,escalated,False,False,False
 B00NFSDYZW,swap_image,ring,pink,pink,metal,metal,True,image swapped,escalated,False,False,False
 B00NFSE2JE,swap_image_same_category,ring,pink,pink,,,True,image swapped,escalated,False,False,True
+B00NNIZXVM,clean,necklace,blue,blue,metal,metal,True,clean record,escalated,False,False,True
 B00OLMNGI6,material_flip,earring,blue,blue,suede,,True,material fault,escalated,False,False,False
 B00OYSME7Q,color_flip,earring,purple,,,,True,colour fault,escalated,False,False,True
 B00OZBMYNQ,swap_image,earring,,,,,True,image swapped,escalated,False,False,False
@@ -150,6 +161,7 @@ B00S64D6BC,clean,necklace,yellow,yellow,metal,metal,True,clean record,escalated,
 B00SKWZFVO,near_color_flip,necklace,gray,white,metal,metal,True,colour fault,escalated,False,False,False
 B00U24CT1M,swap_image,ring,gray,gray,,,True,image swapped,escalated,False,False,False
 B00UTHD3GC,color_flip,earring,white,green,metal,metal,True,colour fault,escalated,False,False,False
+B00UTHD3P8,clean,earring,red,red,,,True,clean record,escalated,False,False,False
 B00UTHUV3U,clean,earring,blue,blue,metal,metal,True,clean record,escalated,False,False,True
 B00UYE9QO8,clean,earring,red,red,metal,metal,True,clean record,escalated,False,False,False
 B00UYGOCEK,title_contradiction,necklace,white,white,metal,metal,True,other fault,escalated,False,False,True
@@ -158,12 +170,15 @@ B00UYGODEY,swap_image,necklace,blue,blue,metal,metal,True,image swapped,escalate
 B00UYGODTO,swap_image,necklace,blue,blue,metal,metal,True,image swapped,escalated,False,False,True
 B00UYGOFMY,swap_image,necklace,blue,blue,metal,metal,True,image swapped,escalated,False,False,True
 B00UYGOG6O,material_flip,earring,green,green,ceramic,metal,True,material fault,escalated,False,False,False
+B00UYGOHSQ,clean,earring,red,red,,,True,clean record,escalated,False,False,True
 B00UYGVZBI,swap_image,earring,green,green,metal,metal,True,image swapped,escalated,False,False,True
 B00UYHDMQS,clean,necklace,purple,purple,,,True,clean record,escalated,False,False,False
+B00UYHEKK0,clean,necklace,purple,purple,,,True,clean record,escalated,False,False,False
 B00UYIH5EW,clean,earring,white,white,,,True,clean record,escalated,False,False,True
 B00UYIH74K,swap_image,earring,white,white,metal,metal,True,image swapped,repaired,True,False,False
 B00UYIH8E4,title_contradiction,earring,white,white,,,True,other fault,escalated,False,False,False
 B00UYIHAEC,clean,earring,yellow,yellow,,,True,clean record,escalated,False,False,False
+B00UYIHBQY,clean,necklace,white,white,metal,metal,True,clean record,escalated,False,False,False
 B00UYIHBZA,swap_image,necklace,white,white,metal,metal,True,image swapped,escalated,False,False,True
 B00UYIHERA,clean,necklace,yellow,yellow,,,True,clean record,escalated,False,False,False
 B00UYIHF0G,clean,necklace,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
@@ -185,6 +200,7 @@ B014WBBIU8,mixed_swap_color,necklace,brown,yellow,,,True,image + colour fault,es
 B014WC311G,color_flip,ring,red,gray,,,True,colour fault,repaired,False,True,True
 B014WC3CMY,swap_image,ring,gray,gray,metal,metal,True,image swapped,escalated,False,False,False
 B014WC3JGS,swap_image_same_category,ring,gray,gray,metal,metal,True,image swapped,escalated,False,False,False
+B0156G2WDU,clean,necklace,yellow,yellow,metal,metal,True,clean record,escalated,False,False,True
 B0156G2WHG,clean,necklace,yellow,yellow,metal,metal,True,clean record,escalated,False,False,True
 B0156G334M,swap_image,necklace,yellow,yellow,,,True,image swapped,escalated,False,False,True
 B015FWU5F2,color_flip,ring,green,gray,,,True,colour fault,escalated,False,False,True
@@ -203,6 +219,7 @@ B01ACRR7HE,missing_image,necklace,purple,purple,metal,metal,False,other fault,ac
 B01AK03SZI,swap_image,earring,gray,gray,metal,metal,True,image swapped,escalated,False,False,True
 B01B16UEWK,clean,necklace,pink,pink,metal,metal,True,clean record,escalated,False,False,False
 B01BDA15H2,material_flip,earring,pink,pink,rubber,metal,True,material fault,escalated,False,False,False
+B01BDA18R4,clean,earring,green,green,metal,metal,True,clean record,escalated,False,False,False
 B01BDA1A0Y,clean,earring,green,green,metal,metal,True,clean record,escalated,False,False,False
 B01CFZI540,swap_image,ring,blue,blue,metal,metal,True,image swapped,escalated,False,False,True
 B01CQ4ML1I,clean,chair,,,,,True,clean record,escalated,False,False,False
@@ -217,16 +234,19 @@ B01FSVZLZE,clean,necklace,purple,purple,,,True,clean record,escalated,False,Fals
 B01FSVZMXA,swap_image_same_category,necklace,green,green,,,True,image swapped,escalated,False,False,True
 B01GPY6O9K,swap_image,earring,white,white,metal,metal,True,image swapped,escalated,False,False,True
 B01GPY6R4C,color_flip,earring,black,,,,True,colour fault,escalated,False,False,True
+B01GPY6R4M,clean,earring,purple,purple,,,True,clean record,escalated,False,False,True
 B01GPY6THM,color_flip,earring,black,purple,,,True,colour fault,escalated,False,False,True
 B01GPY6UT4,material_flip,earring,,,leather,,True,material fault,escalated,False,False,True
 B01GPY6V1G,clean,earring,red,red,metal,metal,True,clean record,escalated,False,False,True
 B01GPY6YMM,swap_image,earring,white,white,,,True,image swapped,escalated,False,False,False
+B01GPY6YMW,clean,earring,purple,purple,,,True,clean record,escalated,False,False,True
 B01GPY70F2,clean,earring,red,red,,,True,clean record,escalated,False,False,False
 B01GPY71W4,clean,earring,green,green,,,True,clean record,escalated,False,False,True
 B01GUYFFKY,title_contradiction,necklace,white,white,metal,metal,True,other fault,escalated,False,False,True
 B01GUYFJUA,swap_image,necklace,yellow,yellow,metal,metal,True,image swapped,escalated,False,False,True
 B01HD7XCXY,swap_image,earring,blue,blue,metal,metal,True,image swapped,repaired,True,False,True
 B01IQU0CY4,clean,ring,green,green,metal,metal,True,clean record,escalated,False,False,False
+B01IT0PPHA,clean,ring,gray,gray,metal,metal,True,clean record,escalated,False,False,False
 B01JIWRL9S,swap_image,ring,yellow,yellow,,,True,image swapped,escalated,False,False,True
 B01JIWRLJI,swap_image,ring,pink,pink,metal,metal,True,image swapped,escalated,False,False,False
 B01LXBWA9W,color_flip,necklace,orange,,,,True,colour fault,repaired,False,True,False
@@ -270,7 +290,7 @@ B06Y2JHJN7,clean,necklace,multicolour,multicolour,,,True,clean record,escalated,
 B07124WCH8,swap_image,chair,white,white,polyester,polyester,True,image swapped,escalated,False,False,False
 B07124WQLW,swap_image,sofa,gray,gray,,,True,image swapped,escalated,False,False,True
 B0714QGRSL,title_contradiction,ottoman,brown,brown,leather,leather,True,other fault,escalated,False,False,False
-B0716WM8TJ,swap_image,light_fixture,brown,brown,metal,metal,True,image swapped,escalated,False,False,True
+B0716WM8TJ,swap_image,light_fixture,brown,brown,metal,metal,True,image swapped,repaired,True,False,True
 B0716YRXBG,clean,light_fixture,brown,brown,metal,metal,True,clean record,escalated,False,False,False
 B071777YL9,swap_image,rug,white,white,wool,wool,True,image swapped,repaired,True,False,False
 B0719STDHT,color_flip,rug,brown,gray,,,True,colour fault,escalated,False,False,False
@@ -279,6 +299,7 @@ B0719STLK8,swap_image,rug,gray,gray,wool,wool,True,image swapped,repaired,True,F
 B0719SX5NS,mixed_swap_color,rug,purple,white,wool,wool,True,image + colour fault,escalated,False,False,True
 B0719WQGYJ,near_color_flip,chair,black,gray,fabric,fabric,True,colour fault,escalated,False,False,False
 B071F73XDB,swap_image,light_fixture,gray,gray,metal,metal,True,image swapped,escalated,False,False,False
+B071F9FBTD,clean,light_fixture,brown,brown,metal,metal,True,clean record,escalated,False,False,False
 B071FJZVPH,color_flip,rug,pink,white,plastic,plastic,True,colour fault,escalated,False,False,False
 B071FMSLX4,swap_image,ottoman,blue,blue,,,True,image swapped,repaired,True,False,True
 B071HHX6VF,title_contradiction,suitcase,black,black,,,True,other fault,escalated,False,False,False
@@ -314,6 +335,7 @@ B072ZK885L,swap_image_same_category,table,brown,brown,metal,metal,True,image swa
 B072ZKZ33K,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B072ZMHBKQ,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B072ZN4NDS,clean,table,brown,brown,metal,metal,True,clean record,escalated,False,False,False
+B072ZNMKG6,clean,table,brown,brown,metal,metal,True,clean record,escalated,False,False,False
 B072ZNMKGM,title_contradiction,table,brown,brown,metal,metal,True,other fault,escalated,False,False,False
 B072ZP9XL1,swap_image,table,brown,brown,metal,metal,True,image swapped,escalated,False,False,False
 B0732KDJ4G,swap_image_same_category,rug,blue,blue,wool,wool,True,image swapped,escalated,False,False,False
@@ -330,10 +352,12 @@ B0735THVQH,swap_image,rug,blue,blue,wool,wool,True,image swapped,escalated,False
 B0735THVQK,swap_image,rug,gray,gray,wool,wool,True,image swapped,repaired,True,False,False
 B0735THVQN,color_flip,rug,pink,white,stone,stone,True,colour fault,escalated,False,False,False
 B0735TWZWX,swap_image,rug,,,stone,stone,True,image swapped,escalated,False,False,False
+B0735VB381,clean,rug,,,stone,stone,True,clean record,escalated,False,False,False
 B0735VWR67,swap_image,rug,white,white,wool,wool,True,image swapped,escalated,False,False,False
 B0735W3QK6,color_flip,rug,red,,wool,wool,True,colour fault,escalated,False,False,True
 B0735W9DK3,color_flip,rug,gray,,wool,wool,True,colour fault,escalated,False,False,True
 B07374K537,clean,light_fixture,yellow,yellow,fabric,fabric,True,clean record,escalated,False,False,False
+B07374M9ZT,clean,light_fixture,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
 B073751DML,mixed_swap_color,lamp,orange,blue,ceramic,ceramic,True,image + colour fault,escalated,False,False,True
 B073755HVV,clean,lamp,gray,gray,metal,metal,True,clean record,escalated,False,False,False
 B073763W7G,clean,lamp,yellow,yellow,stone,stone,True,clean record,escalated,False,False,False
@@ -363,6 +387,7 @@ B073P16R6Z,swap_image_same_category,wall_art,multicolour,multicolour,canvas,canv
 B073P18WZF,clean,wall_art,multicolour,multicolour,canvas,canvas,True,clean record,escalated,False,False,False
 B073P19B2D,mixed_swap_color,wall_art,yellow,black,canvas,canvas,True,image + colour fault,repaired,True,False,False
 B073P19S6V,color_flip,wall_art,pink,multicolour,,,True,colour fault,escalated,False,False,False
+B073P19TG6,clean,wall_art,multicolour,multicolour,canvas,canvas,True,clean record,escalated,False,False,False
 B073P1BJ9G,clean,wall_art,multicolour,multicolour,canvas,canvas,True,clean record,escalated,False,False,True
 B073P1BJDD,clean,wall_art,multicolour,multicolour,canvas,canvas,True,clean record,escalated,False,False,False
 B073P1BJDK,swap_image,wall_art,multicolour,multicolour,canvas,canvas,True,image swapped,escalated,False,False,False
@@ -395,7 +420,10 @@ B073P1RDJF,clean,wall_art,multicolour,multicolour,,,True,clean record,escalated,
 B073P1S8VQ,mixed_swap_color,wall_art,blue,black,paper,paper,True,image + colour fault,escalated,False,False,False
 B073P23TQ9,clean,wall_art,white,white,canvas,canvas,True,clean record,escalated,False,False,False
 B073P25SXR,clean,lamp,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
+B073P39KQP,clean,lamp,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
 B073P3HHFS,swap_image,lamp,gray,gray,metal,metal,True,image swapped,escalated,False,False,False
+B073P3NK7T,clean,lamp,gray,gray,metal,metal,True,clean record,escalated,False,False,False
+B073P3S1NX,clean,lamp,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
 B073P46SGR,clean,light_fixture,yellow,yellow,metal,metal,True,clean record,escalated,False,False,False
 B073P484RQ,clean,lamp,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B073P5C7LB,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
@@ -416,13 +444,15 @@ B073P5V2PR,color_flip,wall_art,blue,multicolour,wood,wood,True,colour fault,esca
 B073P5XJHY,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
 B073P5Y9KW,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
 B073P5YXCQ,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
-B073P5YXD5,swap_image,wall_art,multicolour,multicolour,wood,wood,True,image swapped,repaired,True,False,False
+B073P5YXD5,swap_image,wall_art,multicolour,multicolour,wood,wood,True,image swapped,escalated,False,False,False
 B073P5YXDV,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,False
 B073P66TXV,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
 B073P66TYG,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
 B073P6DSBQ,mixed_swap_color,wall_art,orange,multicolour,wood,wood,True,image + colour fault,escalated,False,False,False
+B073P6HGWJ,clean,wall_art,multicolour,multicolour,wood,wood,True,clean record,escalated,False,False,True
+B073P6L986,clean,wall_art,multicolour,multicolour,,,True,clean record,escalated,False,False,True
 B073P6LBBZ,color_flip,wall_art,black,multicolour,wood,wood,True,colour fault,escalated,False,False,False
-B073P6LBFM,swap_image,wall_art,multicolour,multicolour,wood,wood,True,image swapped,repaired,True,False,True
+B073P6LBFM,swap_image,wall_art,multicolour,multicolour,wood,wood,True,image swapped,escalated,False,False,True
 B073S8XWSM,mixed_swap_color,earring,pink,green,,,True,image + colour fault,escalated,False,False,True
 B0741CZGZ8,swap_image,necklace,white,white,,,True,image swapped,escalated,False,False,True
 B0741DJ3PV,clean,earring,purple,purple,,,True,clean record,escalated,False,False,True
@@ -431,6 +461,7 @@ B0742DR7C2,clean,lamp,white,white,metal,metal,True,clean record,escalated,False,
 B0746H4BNS,color_flip,chair,white,blue,metal,metal,True,colour fault,escalated,False,False,False
 B0746H4BPM,mixed_swap_color,chair,yellow,,fabric,fabric,True,image + colour fault,escalated,False,False,True
 B0747Z3LBB,color_flip,ring,yellow,purple,,,True,colour fault,escalated,False,False,False
+B0747ZBYM4,clean,ring,purple,purple,,,True,clean record,escalated,False,False,False
 B0747ZH4KT,swap_image,ring,blue,blue,,,True,image swapped,escalated,False,False,False
 B074CC19KN,swap_image,ring,gray,gray,,,True,image swapped,escalated,False,False,False
 B074CTLYRQ,near_color_flip,handbag,purple,blue,suede,suede,True,colour fault,escalated,False,False,False
@@ -448,7 +479,7 @@ B074PV4F4X,clean,ring,purple,purple,,,True,clean record,escalated,False,False,Fa
 B074V89DB8,swap_image,ring,white,white,,,True,image swapped,escalated,False,False,True
 B0753L8XZC,swap_image,ring,,,,,True,image swapped,repaired,True,False,False
 B0753LZ19Y,clean,ring,pink,pink,,,True,clean record,escalated,False,False,False
-B0756L19Y2,swap_image,ring,green,green,,,True,image swapped,repaired,True,False,True
+B0756L19Y2,swap_image,ring,green,green,,,True,image swapped,escalated,False,False,True
 B075FM5HQZ,clean,chair,,,,,True,clean record,escalated,False,False,False
 B075HRCG64,title_contradiction,wall_art,multicolour,multicolour,canvas,canvas,True,other fault,escalated,False,False,False
 B075HX2JJH,swap_image,wall_art,yellow,yellow,metal,metal,True,image swapped,escalated,False,False,False
@@ -459,7 +490,7 @@ B075L9W1BP,mixed_swap_color,necklace,green,yellow,,,True,image + colour fault,es
 B075NR8HWJ,color_flip,chair,pink,gray,polyester,polyester,True,colour fault,repaired,False,True,False
 B075QDV39B,swap_image,ottoman,yellow,yellow,metal,metal,True,image swapped,repaired,True,False,False
 B075SCXWRT,swap_image,earring,pink,pink,,,True,image swapped,escalated,False,False,False
-B075V2GSZ2,clean,rug,blue,blue,fabric,fabric,True,clean record,escalated,False,False,False
+B075V2GSZ2,clean,rug,blue,blue,fabric,fabric,True,clean record,repaired,False,True,False
 B075WXBWXS,swap_image,sofa,blue,blue,,,True,image swapped,repaired,True,False,True
 B075WXBXXD,color_flip,chair,blue,brown,,,True,colour fault,escalated,False,False,False
 B075WY4RD5,swap_image,ottoman,blue,blue,,,True,image swapped,escalated,False,False,False
@@ -475,7 +506,7 @@ B075X33RZL,clean,chair,blue,blue,stone,stone,True,clean record,escalated,False,F
 B075X33SC6,swap_image_same_category,ottoman,gray,gray,cotton,cotton,True,image swapped,escalated,False,False,False
 B075X33T32,color_flip,sofa,pink,gray,fabric,fabric,True,colour fault,repaired,False,True,False
 B075X4F3PF,swap_image,sofa,green,green,fabric,fabric,True,image swapped,escalated,False,False,True
-B075X4N3FM,swap_image,sofa,gray,gray,fabric,fabric,True,image swapped,escalated,False,False,False
+B075X4N3FM,swap_image,sofa,gray,gray,fabric,fabric,True,image swapped,repaired,True,False,False
 B075X4PTKK,swap_image,ottoman,brown,brown,stone,stone,True,image swapped,escalated,False,False,True
 B075X4R6CT,clean,sofa,brown,brown,stone,stone,True,clean record,escalated,False,False,True
 B075X4T5M6,swap_image_same_category,sofa,gray,gray,wood,wood,True,image swapped,escalated,False,False,True
@@ -517,6 +548,7 @@ B075Z8623J,swap_image,chair,gray,gray,leather,leather,True,image swapped,escalat
 B075Z8FV7N,swap_image,table,gray,gray,wood,wood,True,image swapped,repaired,True,False,False
 B075Z8GZ9X,swap_image_same_category,table,brown,brown,stone,stone,True,image swapped,escalated,False,False,False
 B075Z8KX91,material_flip,table,,,leather,wood,True,material fault,escalated,False,False,False
+B075Z8M2BW,clean,table,brown,brown,stone,stone,True,clean record,escalated,False,False,False
 B075Z8VVN2,swap_image,rug,blue,blue,wool,wool,True,image swapped,escalated,False,False,False
 B075Z9CWM2,clean,rug,white,white,stone,stone,True,clean record,escalated,False,False,True
 B075Z9KXZ1,swap_image,table,gray,gray,,,True,image swapped,escalated,False,False,True
@@ -535,6 +567,7 @@ B075ZDWPQF,swap_image,rug,white,white,stone,stone,True,image swapped,escalated,F
 B075ZDXBR4,swap_image,rug,gray,gray,plastic,plastic,True,image swapped,escalated,False,False,False
 B075ZDXF5J,mixed_swap_color,rug,blue,white,stone,stone,True,image + colour fault,escalated,False,False,False
 B075ZFSTLS,clean,rug,white,white,stone,stone,True,clean record,escalated,False,False,True
+B075ZGL9T6,clean,rug,green,green,stone,stone,True,clean record,escalated,False,False,False
 B075ZLCMQ2,clean,rug,white,white,stone,stone,True,clean record,escalated,False,False,True
 B075ZV5STV,clean,sofa,blue,blue,,,True,clean record,escalated,False,False,False
 B075ZV9GMS,clean,sofa,,,stone,stone,True,clean record,escalated,False,False,False
@@ -548,8 +581,10 @@ B0792HCFJR,mixed_swap_color,table,blue,white,wood,wood,True,image + colour fault
 B0793CNXHV,clean,ring,white,white,,,True,clean record,escalated,False,False,False
 B0793FD5GY,clean,ring,white,white,,,True,clean record,escalated,False,False,False
 B0793JV3HL,material_flip,ring,pink,pink,silicone,,True,material fault,escalated,False,False,False
+B079J7RG55,clean,hat,green,green,polyester,polyester,True,clean record,repaired,False,True,True
 B079J8NX6X,near_color_flip,hat,white,gray,polyester,polyester,True,colour fault,escalated,False,False,False
 B079JC1WB5,clean,hat,pink,pink,polyester,polyester,True,clean record,escalated,False,False,False
+B079JKKBM9,clean,hat,brown,brown,polyester,polyester,True,clean record,repaired,False,True,False
 B079JZR8H4,swap_image,ring,,,,,True,image swapped,repaired,True,False,True
 B079KQVQLL,swap_image,rug,pink,pink,plastic,plastic,True,image swapped,escalated,False,False,True
 B079TZQJ3N,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
@@ -618,9 +653,10 @@ B07B4YY5JS,color_flip,rug,brown,blue,wool,wool,True,colour fault,repaired,False,
 B07B4Z2YVW,title_contradiction,lamp,yellow,yellow,metal,metal,True,other fault,escalated,False,False,False
 B07B4Z6MFH,color_flip,rug,pink,yellow,,,True,colour fault,escalated,False,False,True
 B07B4ZFBPX,title_contradiction,light_fixture,gray,gray,metal,metal,True,other fault,escalated,False,False,False
+B07B4ZFBSQ,clean,lamp,gray,gray,metal,metal,True,clean record,escalated,False,False,False
 B07B4ZK8BR,color_flip,lamp,blue,black,fabric,fabric,True,colour fault,escalated,False,False,False
 B07B4ZLJ7D,swap_image,rug,yellow,yellow,wool,wool,True,image swapped,escalated,False,False,False
-B07B4ZLJBH,swap_image_same_category,rug,blue,blue,wool,wool,True,image swapped,escalated,False,False,True
+B07B4ZLJBH,swap_image_same_category,rug,blue,blue,wool,wool,True,image swapped,repaired,False,True,True
 B07B4ZQXDG,color_flip,rug,black,blue,fabric,fabric,True,colour fault,repaired,False,True,False
 B07B4ZVXTW,missing_image,rug,gray,gray,wool,wool,False,other fault,acquire_image,False,False,False
 B07B4ZXMCK,clean,rug,white,white,stone,stone,True,clean record,repaired,True,False,False
@@ -637,6 +673,7 @@ B07B7BX336,near_color_flip,table,orange,brown,wood,wood,True,colour fault,escala
 B07B7DMNZC,swap_image,table,,,metal,metal,True,image swapped,repaired,True,False,True
 B07B7GQ1J2,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B07B7GYMQL,swap_image_same_category,table,brown,brown,,,True,image swapped,escalated,False,False,True
+B07B7J3B5M,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,True
 B07B7J8J9M,clean,table,white,white,glass,glass,True,clean record,escalated,False,False,False
 B07B7MWMCG,swap_image_same_category,chair,brown,brown,metal,metal,True,image swapped,escalated,False,False,True
 B07B7N6JH3,clean,table,white,white,metal,metal,True,clean record,escalated,False,False,False
@@ -668,9 +705,9 @@ B07BW8VJ81,swap_image,sofa,gray,gray,fabric,fabric,True,image swapped,escalated,
 B07BWJCPP7,swap_image,chair,brown,brown,leather,leather,True,image swapped,escalated,False,False,False
 B07BWJMB8Q,mixed_swap_color,sofa,white,green,polyester,polyester,True,image + colour fault,escalated,False,False,False
 B07BWJMB9F,color_flip,chair,white,blue,stone,stone,True,colour fault,escalated,False,False,True
-B07BWK58DV,swap_image,sofa,gray,gray,stone,stone,True,image swapped,repaired,True,False,False
+B07BWK58DV,swap_image,sofa,gray,gray,stone,stone,True,image swapped,escalated,False,False,False
 B07BWK59G9,swap_image_same_category,sofa,blue,blue,stone,stone,True,image swapped,escalated,False,False,True
-B07BWKD3BG,swap_image,sofa,gray,gray,stone,stone,True,image swapped,repaired,True,False,True
+B07BWKD3BG,swap_image,sofa,gray,gray,stone,stone,True,image swapped,escalated,False,False,True
 B07BWKH16K,swap_image,ottoman,blue,blue,wood,wood,True,image swapped,escalated,False,False,False
 B07BWLGCB5,color_flip,chair,green,brown,leather,leather,True,colour fault,escalated,False,False,True
 B07BWLMJ8J,missing_image,sofa,gray,gray,stone,stone,False,other fault,acquire_image,False,False,False
@@ -695,7 +732,7 @@ B07CT65PJM,color_flip,chair,purple,,,,True,colour fault,repaired,False,True,Fals
 B07CTMX4R2,color_flip,sofa,purple,,,,True,colour fault,escalated,False,False,False
 B07CTNL46X,swap_image_same_category,ottoman,white,white,,,True,image swapped,escalated,False,False,False
 B07CWD5QBS,color_flip,suitcase,white,green,,,True,colour fault,escalated,False,False,True
-B07CWGND5M,swap_image,suitcase,blue,blue,plastic,plastic,True,image swapped,escalated,False,False,False
+B07CWGND5M,swap_image,suitcase,blue,blue,plastic,plastic,True,image swapped,repaired,True,False,False
 B07CWQMKCC,color_flip,suitcase,white,gray,plastic,plastic,True,colour fault,escalated,False,False,False
 B07CWR6ZMF,swap_image,suitcase,black,black,plastic,plastic,True,image swapped,escalated,False,False,False
 B07D1PB5CR,color_flip,hat,black,gray,cotton,cotton,True,colour fault,repaired,False,True,False
@@ -704,6 +741,7 @@ B07DB92GZG,swap_image,chair,gray,gray,,,True,image swapped,repaired,True,False,F
 B07DB92HYD,swap_image,stool,brown,brown,,,True,image swapped,escalated,False,False,False
 B07DB92J69,swap_image,table,white,white,wood,wood,True,image swapped,repaired,True,False,False
 B07DB9638P,title_contradiction,table,brown,brown,wood,wood,True,other fault,escalated,False,False,False
+B07DBB1NJ1,clean,table,white,white,metal,metal,True,clean record,escalated,False,False,False
 B07DBB1SD2,missing_image,table,brown,brown,,,False,other fault,acquire_image,False,False,False
 B07DBB77BZ,missing_image,sofa,,,wood,wood,False,other fault,acquire_image,False,False,False
 B07DBB77DV,color_flip,chair,brown,white,polyester,polyester,True,colour fault,escalated,False,False,True
@@ -744,12 +782,13 @@ B07DTLWMN5,swap_image,lamp,brown,brown,,,True,image swapped,escalated,False,Fals
 B07DW4LG9Y,swap_image,table,,,,,True,image swapped,repaired,True,False,False
 B07DWHQPCQ,clean,lamp,blue,blue,,,True,clean record,repaired,False,True,True
 B07DX3CKKV,clean,suitcase,black,black,plastic,plastic,True,clean record,escalated,False,False,False
-B07FGHCSJ7,swap_image,sofa,,,,,True,image swapped,escalated,False,False,False
+B07FGHCSJ7,swap_image,sofa,,,,,True,image swapped,repaired,True,False,False
 B07FKKC81K,color_flip,chair,pink,,,,True,colour fault,escalated,False,False,True
 B07FKTX91F,color_flip,table,brown,white,wood,wood,True,colour fault,escalated,False,False,False
 B07FM66MSY,swap_image,chair,black,black,leather,leather,True,image swapped,escalated,False,False,False
 B07FNJXDKT,swap_image_same_category,suitcase,red,red,plastic,plastic,True,image swapped,escalated,False,False,True
 B07FNK1TQZ,color_flip,suitcase,yellow,black,plastic,plastic,True,colour fault,escalated,False,False,False
+B07FNP7TDJ,clean,suitcase,red,red,plastic,plastic,True,clean record,escalated,False,False,True
 B07FNQP22N,title_contradiction,suitcase,black,black,plastic,plastic,True,other fault,escalated,False,False,False
 B07FNSFV9V,swap_image,suitcase,gray,gray,,,True,image swapped,escalated,False,False,False
 B07FNSHMJM,clean,suitcase,black,black,,,True,clean record,escalated,False,False,True
@@ -758,8 +797,10 @@ B07FY8PZBH,swap_image_same_category,chair,brown,brown,metal,metal,True,image swa
 B07G2FP3M3,swap_image,sofa,gray,gray,,,True,image swapped,escalated,False,False,False
 B07G2H671X,swap_image_same_category,sofa,gray,gray,,,True,image swapped,repaired,False,True,True
 B07GDMBZJJ,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
+B07GDSDQX7,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B07GF51SLB,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B07GF5DCHR,swap_image,table,brown,brown,glass,glass,True,image swapped,escalated,False,False,False
+B07GF7CSLF,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,False
 B07GNGHTBK,clean,light_fixture,gray,gray,metal,metal,True,clean record,escalated,False,False,False
 B07GNNPB3M,swap_image,lamp,orange,orange,,,True,image swapped,escalated,False,False,False
 B07GNQLHBG,swap_image,suitcase,black,black,plastic,plastic,True,image swapped,escalated,False,False,False
@@ -781,6 +822,7 @@ B07H8JNCF3,mixed_swap_color,table,black,,,,True,image + colour fault,repaired,Tr
 B07H8SSJTX,swap_image,table,white,white,metal,metal,True,image swapped,escalated,False,False,False
 B07H8SZNZF,swap_image,table,brown,brown,wood,wood,True,image swapped,escalated,False,False,True
 B07H8SZP51,near_color_flip,table,red,brown,,,True,colour fault,repaired,False,True,False
+B07HCK2T3K,clean,necklace,white,white,,,True,clean record,escalated,False,False,False
 B07HCKM2CY,material_flip,necklace,,,wood,,True,material fault,escalated,False,False,True
 B07HCLB4K1,material_flip,earring,,,denim,,True,material fault,escalated,False,False,False
 B07HCLZ4HP,swap_image,earring,white,white,,,True,image swapped,escalated,False,False,False
@@ -835,11 +877,13 @@ B07HPQJHN2,swap_image,sofa,gray,gray,,,True,image swapped,escalated,False,False,
 B07HPSSN7H,swap_image,sofa,orange,orange,leather,leather,True,image swapped,escalated,False,False,True
 B07HSBHY2P,clean,table,,,stone,stone,True,clean record,escalated,False,False,False
 B07HSBJ7J9,swap_image_same_category,chair,blue,blue,,,True,image swapped,repaired,False,True,False
+B07HSCRGTJ,clean,table,,,stone,stone,True,clean record,escalated,False,False,False
 B07HSDTR7C,swap_image,stool,brown,brown,stone,stone,True,image swapped,escalated,False,False,True
 B07HSDXLTW,color_flip,rug,white,,polyester,polyester,True,colour fault,escalated,False,False,False
-B07HSF53Y3,swap_image,rug,,,metal,metal,True,image swapped,repaired,True,False,False
+B07HSF53Y3,swap_image,rug,,,metal,metal,True,image swapped,escalated,False,False,False
 B07HSF58KC,color_flip,rug,orange,,stone,stone,True,colour fault,escalated,False,False,False
 B07HSGGNH9,swap_image,wall_art,,,canvas,canvas,True,image swapped,repaired,True,False,False
+B07HSHG86Y,clean,rug,,,stone,stone,True,clean record,escalated,False,False,False
 B07HSHKHHB,color_flip,rug,black,,polyester,polyester,True,colour fault,escalated,False,False,False
 B07HSHPJQQ,material_flip,rug,,,denim,fabric,True,material fault,escalated,False,False,False
 B07HSHTMWW,swap_image,stool,gray,gray,,,True,image swapped,repaired,True,False,True
@@ -855,7 +899,7 @@ B07HSLXH42,swap_image,rug,gray,gray,plastic,plastic,True,image swapped,escalated
 B07HSN876V,mixed_swap_color,rug,brown,,wool,wool,True,image + colour fault,escalated,False,False,False
 B07HSNF966,swap_image,rug,,,wool,wool,True,image swapped,escalated,False,False,False
 B07HXF7WRX,material_flip,chair,,,stone,,True,material fault,escalated,False,False,True
-B07HZ1LXX9,near_color_flip,sofa,gray,white,polyester,polyester,True,colour fault,repaired,False,True,True
+B07HZ1LXX9,near_color_flip,sofa,gray,white,polyester,polyester,True,colour fault,escalated,False,False,True
 B07HZ1LZW7,material_flip,chair,gray,gray,stone,fabric,True,material fault,escalated,False,False,True
 B07HZ1P1FX,color_flip,sofa,black,gray,wood,wood,True,colour fault,escalated,False,False,True
 B07HZ1RYNT,missing_image,chair,brown,brown,leather,leather,False,other fault,acquire_image,False,False,False
@@ -867,7 +911,7 @@ B07HZ5P7P9,title_contradiction,chair,white,white,fabric,fabric,True,other fault,
 B07HZ5RM1D,color_flip,sofa,blue,gray,wood,wood,True,colour fault,escalated,False,False,True
 B07HZ6GDN1,swap_image_same_category,sofa,gray,gray,fabric,fabric,True,image swapped,escalated,False,False,True
 B07HZ6HH61,swap_image,sofa,gray,gray,stone,stone,True,image swapped,escalated,False,False,False
-B07HZ6LVGP,mixed_swap_color,sofa,gray,,wood,wood,True,image + colour fault,escalated,False,False,True
+B07HZ6LVGP,mixed_swap_color,sofa,gray,,wood,wood,True,image + colour fault,repaired,True,False,True
 B07HZ7829Y,material_flip,sofa,gray,gray,stone,polyester,True,material fault,escalated,False,False,True
 B07HZ7PG4D,color_flip,chair,blue,gray,polyester,polyester,True,colour fault,escalated,False,False,True
 B07HZ7TKY7,swap_image,sofa,gray,gray,wood,wood,True,image swapped,repaired,True,False,False
@@ -901,9 +945,10 @@ B07KR4GYBS,swap_image,chair,gray,gray,,,True,image swapped,escalated,False,False
 B07KR4TZVT,clean,sofa,,,,,True,clean record,escalated,False,False,False
 B07KR7KBC8,near_color_flip,sofa,white,gray,,,True,colour fault,escalated,False,False,True
 B07KR7ZF7D,clean,chair,blue,blue,,,True,clean record,escalated,False,False,False
+B07KR88PXC,clean,stool,white,white,,,True,clean record,repaired,True,False,True
 B07KR88PYD,title_contradiction,sofa,white,white,,,True,other fault,escalated,False,False,False
 B07KR88PYG,clean,chair,green,green,,,True,clean record,escalated,False,False,True
-B07KR8HNW1,swap_image,sofa,,,,,True,image swapped,escalated,False,False,True
+B07KR8HNW1,swap_image,sofa,,,,,True,image swapped,repaired,True,False,True
 B07KR8JW7B,missing_image,sofa,blue,blue,,,False,other fault,acquire_image,False,False,False
 B07KR9TDN3,clean,sofa,,,,,True,clean record,escalated,False,False,True
 B07KRB8HJY,swap_image,chair,white,white,,,True,image swapped,escalated,False,False,False
@@ -912,7 +957,7 @@ B07KRBDTVQ,color_flip,chair,red,blue,,,True,colour fault,escalated,False,False,F
 B07KRBQY8K,color_flip,ottoman,pink,brown,,,True,colour fault,escalated,False,False,False
 B07KXYRLD4,swap_image,chair,,,,,True,image swapped,escalated,False,False,True
 B07KXZBV93,swap_image,chair,,,,,True,image swapped,escalated,False,False,True
-B07L3D5TFY,near_color_flip,ring,red,,,,True,colour fault,escalated,False,False,True
+B07L3D5TFY,near_color_flip,ring,red,,,,True,colour fault,repaired,False,True,True
 B07L6LL293,swap_image,stool,brown,brown,wood,wood,True,image swapped,escalated,False,False,False
 B07L6MD26Y,mixed_swap_color,stool,white,brown,wood,wood,True,image + colour fault,repaired,True,False,False
 B07L8DQQ4Q,color_flip,stool,yellow,gray,metal,metal,True,colour fault,escalated,False,False,False
@@ -977,6 +1022,7 @@ B07QBMQ543,color_flip,chair,orange,gray,metal,metal,True,colour fault,escalated,
 B07QBMQ75T,material_flip,chair,,,plastic,fabric,True,material fault,escalated,False,False,False
 B07QBMQB3X,swap_image_same_category,chair,brown,brown,leather,leather,True,image swapped,escalated,False,False,False
 B07QBQDKZL,swap_image,chair,white,white,,,True,image swapped,escalated,False,False,False
+B07QC85X8Y,clean,table,brown,brown,stone,stone,True,clean record,escalated,False,False,False
 B07QC85YG7,attribute_drop,table,,brown,stone,stone,True,colour fault,escalated,False,False,True
 B07QC8BJFR,clean,rug,white,white,,,True,clean record,escalated,False,False,False
 B07QCMBCXJ,color_flip,chair,green,,polyester,polyester,True,colour fault,escalated,False,False,False
@@ -993,7 +1039,7 @@ B07QFB4HVD,title_contradiction,rug,white,white,,,True,other fault,escalated,Fals
 B07QFB4HW7,color_flip,rug,orange,white,,,True,colour fault,escalated,False,False,True
 B07QFB4HXV,color_flip,rug,brown,white,,,True,colour fault,escalated,False,False,True
 B07QFB4XGC,near_color_flip,rug,white,gray,,,True,colour fault,escalated,False,False,True
-B07QFP4PV5,swap_image,sofa,,,,,True,image swapped,escalated,False,False,False
+B07QFP4PV5,swap_image,sofa,,,,,True,image swapped,repaired,True,False,False
 B07QFP4T15,swap_image,chair,gray,gray,cotton,cotton,True,image swapped,escalated,False,False,False
 B07QFP4WL1,clean,chair,orange,orange,wood,wood,True,clean record,escalated,False,False,False
 B07QFP5Y7M,swap_image,ottoman,,,fabric,fabric,True,image swapped,repaired,True,False,False
@@ -1005,6 +1051,7 @@ B07QGFZWRM,clean,rug,white,white,wool,wool,True,clean record,escalated,False,Fal
 B07QGG24Y4,missing_image,table,brown,brown,wood,wood,False,other fault,acquire_image,False,False,False
 B07QGG24Z2,clean,table,brown,brown,stone,stone,True,clean record,escalated,False,False,False
 B07QGG3PZC,near_color_flip,rug,gray,white,,,True,colour fault,escalated,False,False,True
+B07QGG3TXH,clean,rug,green,green,stone,stone,True,clean record,escalated,False,False,False
 B07QGG5NC3,swap_image,rug,white,white,,,True,image swapped,escalated,False,False,False
 B07QGHTCY4,swap_image,light_fixture,brown,brown,,,True,image swapped,repaired,True,False,True
 B07QGHVG48,mixed_swap_color,light_fixture,green,yellow,,,True,image + colour fault,escalated,False,False,True
@@ -1022,13 +1069,16 @@ B07QHKV52X,clean,rug,white,white,,,True,clean record,escalated,False,False,False
 B07QHKWJS3,clean,rug,white,white,plastic,plastic,True,clean record,escalated,False,False,True
 B07QHL2CWB,clean,rug,white,white,wool,wool,True,clean record,escalated,False,False,True
 B07QHL6SYG,swap_image,rug,purple,purple,cotton,cotton,True,image swapped,repaired,True,False,False
+B07QJJKZLD,clean,rug,white,white,,,True,clean record,escalated,False,False,True
 B07QJL7937,color_flip,lamp,yellow,white,,,True,colour fault,escalated,False,False,False
+B07QJLBQCW,clean,lamp,green,green,ceramic,ceramic,True,clean record,escalated,False,False,False
 B07QJLMTP2,color_flip,lamp,red,,,,True,colour fault,escalated,False,False,False
 B07QJLSJ8B,missing_image,light_fixture,black,black,,,False,other fault,acquire_image,False,False,False
 B07QJXK4CD,mixed_swap_color,chair,orange,brown,leather,leather,True,image + colour fault,escalated,False,False,False
 B07QJXW4JR,color_flip,sofa,white,,,,True,colour fault,repaired,False,True,True
 B07QJYKQ98,swap_image,chair,red,red,,,True,image swapped,escalated,False,False,True
 B07QK2GTTH,clean,stool,green,green,,,True,clean record,escalated,False,False,True
+B07QNT3QHR,clean,suitcase,yellow,yellow,,,True,clean record,escalated,False,False,False
 B07QQYR6BF,title_contradiction,chair,red,red,fabric,fabric,True,other fault,escalated,False,False,False
 B07QSC1TBQ,color_flip,stool,white,black,plastic,plastic,True,colour fault,escalated,False,False,False
 B07QTS7BWK,clean,table,brown,brown,wood,wood,True,clean record,escalated,False,False,True
@@ -1038,10 +1088,12 @@ B07R6SHMFP,near_color_flip,hat,black,gray,plastic,plastic,True,colour fault,esca
 B07RD7627C,color_flip,sofa,purple,brown,fabric,fabric,True,colour fault,escalated,False,False,False
 B07RD7P3CV,swap_image,table,brown,brown,,,True,image swapped,escalated,False,False,False
 B07RDPJJFZ,clean,table,white,white,,,True,clean record,escalated,False,False,False
+B07RG6YHTS,clean,sofa,white,white,,,True,clean record,escalated,False,False,False
 B07RG6ZCZ4,swap_image,sofa,brown,brown,,,True,image swapped,escalated,False,False,False
 B07RKLJW68,swap_image,hat,red,red,wool,wool,True,image swapped,escalated,False,False,True
 B07RPZSM4W,clean,table,white,white,wood,wood,True,clean record,escalated,False,False,True
 B07RT5JN33,near_color_flip,table,purple,,metal,metal,True,colour fault,repaired,False,True,True
+B07RWCZSDQ,clean,table,,,wood,wood,True,clean record,escalated,False,False,False
 B07S4BRDF3,swap_image,suitcase,black,black,,,True,image swapped,escalated,False,False,True
 B07S5CYKKV,color_flip,suitcase,orange,black,,,True,colour fault,escalated,False,False,False
 B07S63LC4P,clean,handbag,black,black,fabric,fabric,True,clean record,escalated,False,False,False
@@ -1064,23 +1116,26 @@ B07SYQX54F,title_contradiction,ring,white,white,,,True,other fault,escalated,Fal
 B07T964LVH,near_color_flip,light_fixture,blue,,,,True,colour fault,escalated,False,False,False
 B07TC2NYX8,swap_image,stool,,,fabric,fabric,True,image swapped,escalated,False,False,True
 B07THCD6ZK,near_color_flip,stool,white,,plastic,plastic,True,colour fault,escalated,False,False,False
-B07THSHB7C,mixed_swap_color,chair,black,pink,,,True,image + colour fault,repaired,True,False,False
+B07THSHB7C,mixed_swap_color,chair,black,pink,,,True,image + colour fault,escalated,False,False,False
 B07THSQFHW,near_color_flip,chair,gray,black,,,True,colour fault,escalated,False,False,False
 B07TS83QM9,swap_image_same_category,rug,white,white,plastic,plastic,True,image swapped,repaired,True,False,False
 B07TS84DKQ,swap_image,rug,white,white,plastic,plastic,True,image swapped,repaired,True,False,True
 B07TTCHR9T,swap_image,rug,white,white,plastic,plastic,True,image swapped,escalated,False,False,False
 B07TVD3Z5Q,color_flip,rug,blue,gray,plastic,plastic,True,colour fault,escalated,False,False,False
 B07TYTNN3W,missing_image,stool,white,white,,,False,other fault,acquire_image,False,False,False
-B07TZMWH7X,swap_image,rug,gray,gray,plastic,plastic,True,image swapped,repaired,True,False,False
+B07TZMWH7X,swap_image,rug,gray,gray,plastic,plastic,True,image swapped,escalated,False,False,False
 B07TZQZ17B,title_contradiction,stool,white,white,,,True,other fault,escalated,False,False,True
 B07TZR8GVX,swap_image,stool,blue,blue,,,True,image swapped,escalated,False,False,False
 B07TZRKLXL,swap_image,chair,white,white,polyester,polyester,True,image swapped,escalated,False,False,False
 B07TZRL8DW,color_flip,stool,purple,brown,,,True,colour fault,escalated,False,False,True
+B07V38W7RC,clean,handbag,,,,,True,clean record,escalated,False,False,False
+B07V9MNLW9,clean,table,white,white,wood,wood,True,clean record,escalated,False,False,False
 B07VB3QWF6,swap_image,table,,,wood,wood,True,image swapped,escalated,False,False,False
 B07VB7QF86,swap_image_same_category,table,white,white,metal,metal,True,image swapped,escalated,False,False,False
 B07VDD6B6S,swap_image,table,gray,gray,wood,wood,True,image swapped,repaired,True,False,False
-B07VQSW39Z,swap_image,sofa,,,,,True,image swapped,escalated,False,False,True
+B07VQSW39Z,swap_image,sofa,,,,,True,image swapped,repaired,True,False,True
 B07VRWNYMS,color_flip,sofa,pink,,,,True,colour fault,repaired,False,True,False
+B07VTLZ2T7,clean,ottoman,blue,blue,stone,stone,True,clean record,escalated,False,False,False
 B07WDXF22X,swap_image,sofa,gray,gray,wood,wood,True,image swapped,repaired,True,False,True
 B07WG2MWJ5,swap_image,sofa,blue,blue,wood,wood,True,image swapped,escalated,False,False,False
 B07WH2P2FC,near_color_flip,sofa,black,gray,wood,wood,True,colour fault,escalated,False,False,False
@@ -1104,8 +1159,10 @@ B07WR3652C,clean,handbag,purple,purple,leather,leather,True,clean record,escalat
 B07WR365CM,swap_image_same_category,handbag,pink,pink,leather,leather,True,image swapped,escalated,False,False,False
 B07WR365D4,color_flip,handbag,green,brown,leather,leather,True,colour fault,escalated,False,False,True
 B07WR368MT,title_contradiction,handbag,pink,pink,leather,leather,True,other fault,escalated,False,False,False
+B07WR368SN,clean,handbag,gray,gray,leather,leather,True,clean record,escalated,False,False,False
 B07WR3695R,missing_image,handbag,pink,pink,leather,leather,False,other fault,acquire_image,False,False,False
 B07WR3695W,near_color_flip,handbag,green,blue,leather,leather,True,colour fault,repaired,False,True,False
+B07WR36963,clean,handbag,yellow,yellow,leather,leather,True,clean record,escalated,False,False,False
 B07WR36G68,clean,handbag,,,leather,leather,True,clean record,escalated,False,False,False
 B07WRHX1ST,near_color_flip,handbag,gray,black,leather,leather,True,colour fault,escalated,False,False,True
 B07WRJCKBK,color_flip,handbag,orange,black,leather,leather,True,colour fault,repaired,False,True,False
@@ -1146,12 +1203,15 @@ B07WTN8QYT,near_color_flip,handbag,white,,leather,leather,True,colour fault,esca
 B07WTN8YRQ,mixed_swap_color,handbag,red,brown,leather,leather,True,image + colour fault,escalated,False,False,False
 B07WTN8YT1,clean,handbag,purple,purple,leather,leather,True,clean record,escalated,False,False,False
 B07WVQSZLC,title_contradiction,handbag,black,black,leather,leather,True,other fault,escalated,False,False,False
+B07WVRFRR2,clean,handbag,white,white,leather,leather,True,clean record,escalated,False,False,False
 B07WWV8PSQ,swap_image_same_category,handbag,blue,blue,leather,leather,True,image swapped,escalated,False,False,True
 B07WWV8PT9,color_flip,handbag,green,black,leather,leather,True,colour fault,escalated,False,False,False
 B07WWV8PV8,swap_image_same_category,handbag,white,white,leather,leather,True,image swapped,escalated,False,False,True
 B07X34486Q,swap_image,chair,brown,brown,,,True,image swapped,repaired,True,False,False
+B07X9SRWZD,clean,handbag,white,white,,,True,clean record,escalated,False,False,False
 B07X9ZQ38Y,color_flip,handbag,purple,gray,leather,leather,True,colour fault,repaired,False,True,False
 B07XBSFLVX,clean,handbag,white,white,,,True,clean record,escalated,False,False,False
+B07XBSG9F4,clean,handbag,orange,orange,,,True,clean record,escalated,False,False,False
 B07XBZQJNR,clean,handbag,white,white,leather,leather,True,clean record,escalated,False,False,False
 B07XCWKC4C,swap_image,handbag,brown,brown,,,True,image swapped,repaired,True,False,True
 B07XD3KTV1,swap_image_same_category,handbag,yellow,yellow,leather,leather,True,image swapped,escalated,False,False,False
@@ -1162,7 +1222,7 @@ B07XFWWS3L,swap_image,handbag,orange,orange,,,True,image swapped,escalated,False
 B07XG47YXL,swap_image,handbag,white,white,leather,leather,True,image swapped,escalated,False,False,False
 B07XGVDVZ6,clean,handbag,brown,brown,,,True,clean record,escalated,False,False,False
 B07XGVZ9XZ,clean,handbag,brown,brown,,,True,clean record,escalated,False,False,False
-B07Y5Y1264,color_flip,chair,pink,white,,,True,colour fault,escalated,False,False,False
+B07Y5Y1264,color_flip,chair,pink,white,,,True,colour fault,repaired,False,True,False
 B07Y8XBG1C,swap_image_same_category,chair,white,white,leather,leather,True,image swapped,escalated,False,False,False
 B07Y8XRRSZ,clean,chair,gray,gray,fabric,fabric,True,clean record,escalated,False,False,False
 B07YBG6G6R,swap_image,chair,gray,gray,,,True,image swapped,escalated,False,False,True
@@ -1212,6 +1272,7 @@ B0828FCNML,clean,lamp,gray,gray,fabric,fabric,True,clean record,escalated,False,
 B082B1T255,missing_image,hat,,,,,False,other fault,acquire_image,False,False,False
 B082B3NYTD,near_color_flip,hat,red,,,,True,colour fault,repaired,False,True,False
 B082DJ4FJ2,swap_image,handbag,black,black,leather,leather,True,image swapped,escalated,False,False,True
+B082DNK5ML,clean,light_fixture,brown,brown,,,True,clean record,escalated,False,False,False
 B082DNRS67,color_flip,light_fixture,green,white,metal,metal,True,colour fault,escalated,False,False,False
 B082DNTKB6,clean,light_fixture,yellow,yellow,,,True,clean record,escalated,False,False,False
 B082DPXR37,clean,light_fixture,yellow,yellow,glass,glass,True,clean record,escalated,False,False,False
@@ -1255,6 +1316,7 @@ B084W2SXXP,clean,stool,black,black,,,True,clean record,escalated,False,False,Tru
 B084W2X98G,swap_image_same_category,stool,black,black,,,True,image swapped,escalated,False,False,False
 B084W368LX,color_flip,chair,yellow,black,,,True,colour fault,repaired,False,True,True
 B084W385Q5,title_contradiction,stool,brown,brown,,,True,other fault,escalated,False,False,True
+B084XMW9JL,clean,sofa,white,white,fabric,fabric,True,clean record,escalated,False,False,False
 B084XMYGB8,near_color_flip,sofa,gray,white,fabric,fabric,True,colour fault,escalated,False,False,False
 B0853KPWM7,swap_image,stool,,,,,True,image swapped,escalated,False,False,False
 B0853L1BMK,swap_image_same_category,stool,gray,gray,,,True,image swapped,repaired,True,False,False
@@ -1278,8 +1340,9 @@ B086VZ3MYR,swap_image,chair,blue,blue,,,True,image swapped,escalated,False,False
 B0876K5714,mixed_swap_color,chair,orange,gray,,,True,image + colour fault,escalated,False,False,False
 B087CPVBJF,clean,table,black,black,,,True,clean record,escalated,False,False,True
 B0886KTW8H,swap_image,chair,gray,gray,,,True,image swapped,escalated,False,False,False
-B088DWRJZV,swap_image,chair,black,black,,,True,image swapped,repaired,True,False,True
+B088DWRJZV,swap_image,chair,black,black,,,True,image swapped,escalated,False,False,True
 B089L9L87H,clean,light_fixture,gray,gray,,,True,clean record,escalated,False,False,True
+B089LB2454,clean,light_fixture,black,black,,,True,clean record,escalated,False,False,True
 B089LB6B4H,swap_image_same_category,light_fixture,black,black,,,True,image swapped,escalated,False,False,True
 B089LB7TJC,clean,light_fixture,black,black,,,True,clean record,escalated,False,False,True
 B089LBB3QJ,clean,light_fixture,black,black,,,True,clean record,escalated,False,False,True
@@ -1297,7 +1360,7 @@ B08CV6C6TH,mixed_swap_color,hat,red,,,,True,image + colour fault,escalated,False
 B08CXFQYS9,color_flip,hat,pink,red,,,True,colour fault,repaired,False,True,True
 B08DFW361N,color_flip,hat,purple,,,,True,colour fault,repaired,False,True,False
 B08DKWTN5V,color_flip,hat,black,brown,,,True,colour fault,repaired,False,True,False
-B08DKXZ959,swap_image,hat,purple,purple,,,True,image swapped,repaired,True,False,False
+B08DKXZ959,swap_image,hat,purple,purple,,,True,image swapped,escalated,False,False,False
 B08DLKN2D5,clean,hat,yellow,yellow,,,True,clean record,escalated,False,False,False
 B08DLL854P,swap_image,hat,blue,blue,,,True,image swapped,escalated,False,False,False
 B08DLNH8MK,clean,hat,white,white,,,True,clean record,escalated,False,False,True
@@ -1313,6 +1376,7 @@ B08F7KYZHF,color_flip,hat,white,,,,True,colour fault,escalated,False,False,False
 B08FB4X8KG,near_color_flip,handbag,black,gray,,,True,colour fault,escalated,False,False,False
 B08FC1CDJX,title_contradiction,chair,black,black,fabric,fabric,True,other fault,escalated,False,False,True
 B08FSQ8D55,title_contradiction,hat,green,green,,,True,other fault,repaired,False,True,True
+B08FSXDLC2,clean,hat,black,black,,,True,clean record,escalated,False,False,True
 B08GF9G39S,clean,hat,blue,blue,,,True,clean record,escalated,False,False,False
 B08GFRNTP9,swap_image,hat,blue,blue,,,True,image swapped,escalated,False,False,True
 B08GJZYYRF,color_flip,table,white,gray,metal,metal,True,colour fault,escalated,False,False,False

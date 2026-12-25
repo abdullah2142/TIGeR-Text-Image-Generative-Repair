@@ -7,6 +7,10 @@ arrays and the per-seed sieve/evidence dumps are deliberately excluded: they
 are large, they regenerate from the notebook, and they are not what a reader
 checking a number needs.
 
+> `tiger_project_doc.md`, `reviewer_defense.md`, `paper_draft_materials.md` and
+> `honest_limitations.md` still quote repair numbers from the September and
+> October runs. Use the files here instead.
+
 Both runs used the same configuration; `run_manifest.json` in each directory is
 the authoritative record of it (γ, both seeds, the T2V category allowlist, the
 precision floor, and both model IDs). It exists so `C1` — γ having four
@@ -31,14 +35,35 @@ synthetic catalogue. Seeds 7–11 for the noise sweep, 1007–1014 for calibrati
 
 Produced by `tiger_abo_corrected_run.ipynb` on the two ABO verticals.
 
-**Current files: the 2026-10-21 run** (after `D20`), the one the paper reports,
-re-scored on 2026-12-15. Colour and attribute accuracy now count only rows whose
-colour a repair wrote (`written_fields` in `tiger/eval/repair_ablation.py`);
-before, rows repaired by an image swap alone were scored as wrong colour
-repairs. Full system 0.569 (41/72, was 0.519 on 41/79), no independent verifier
-0.545 (42/77), no gamma gate 0.566 (64/113), no Arbiter 0/1. Repair counts and
-image accuracy did not change. `v2t_estimator_diagnostics.csv` no longer lists
-those image-only rows; every pixel, probe and agreement count is unchanged.
+**Current files: the 2026-12-25 run**, the one the paper reports. It has the
+rollback of commit `d9366f4` and scores image repairs against the colour
+declared before repair (`da9b4be`). It also runs the repair cycle on all 4,977
+report records. The 2026-10-21 run used a sample of 4,428, which left out 549
+clean products, so their photos were not available as replacements either.
+Detection, thresholds and the Arbiter are identical in the two runs.
+
+| Full system | 2026-10-21 | 2026-12-25 |
+|---|---|---|
+| Flagged records | 1,317 | **1,381** |
+| Repaired | 191 | **195** |
+| Sent to a person | 1,076 | **1,136** |
+| Flagged clean records changed | 9 of 313 | **13 of 377** |
+| Colour accuracy, true colour known | 0.539 (41/76) | **0.525 (42/80)** |
+| Image accuracy | 0.433 (42/97) | **0.531 (51/96)** |
+| Image accuracy, no SigLIP check | 0.352 (70/199) | **0.424 (84/198)** |
+
+**Two ways to count colour.** `repair_ablations_summary.csv` gives 0.575
+(42/73). It covers only records with an injected colour fault, and counts a
+patch as wrong when the listing had no colour before injection (19 patches). The
+paper's 42/80 covers every colour patch and leaves those 19 out:
+99 written − 19 unknown = 80.
+
+`routing_experiments.csv` holds the gate sweep on both splits, the perfect
+router and three random routers; `routing_experiments_rows.csv` lists every
+repair behind it. Both were **re-scored** from the run's saved rows after
+`a44fc16`: the scorer used in the run counted the 19 unknown colours as wrong, so
+the colour columns in the original Kaggle output are too low. No other column
+changed.
 
 The history below is of earlier runs. The 2026-09-14 run was the first with the routing fixes
 (`D14` dismiss guard, `D15` title check, `B9` decline-vs-disagree) on top of the
@@ -89,18 +114,16 @@ The router's calibration (the `D1` check on holdout seed 1014: accuracy, ECE,
 the signed gap at γ, per-class ECE) is written by `train-arbiter` into
 `thresholds/tiger_arbiter_model.json` as `training_meta.calibration_holdout`;
 the paper's calibration numbers come from there (1,318 rows, accuracy 60.2%,
-ECE 0.027). The hand-derived `arbiter_calibration.json` from the 2026-09-13 run
+ECE 0.026). The hand-derived `arbiter_calibration.json` from the 2026-09-13 run
 (1,653 rows) was removed on 2026-12-24 so the two could not be confused.
 
-## These predate the colour estimator's repair
+## The earliest ABO runs predated the colour estimator's repair
 
-Everything under `abo/` was produced before `B2`/`B3`/`B5`/`B8` fixed the V2T
-pixel estimator, which on that very run was reading the studio ground rather
-than the product (`gray`, `multicolour` and `white` were 73% of its output, at
-37.1% / 1.7% / 13.8% correct). The files are an accurate record of that run and
-the manifest says exactly what produced them — but they are not the system's
-current behaviour, and the repair-side numbers should not be quoted as if they
-were. See `honest_limitations.md` §6.
+They were made before `B2`/`B3`/`B5`/`B8` fixed the V2T pixel estimator, which
+was reading the studio ground rather than the product (`gray`, `multicolour` and
+`white` were 73% of its output, at 37.1% / 1.7% / 13.8% correct). Their files have
+been replaced, and their repair numbers should not be quoted. See
+`honest_limitations.md` §6.
 
 ## Figures
 
@@ -110,8 +133,11 @@ were. See `honest_limitations.md` §6.
   by `tiger.cli qualitative-grid` from the run's own per-row frame and outcome
   log. Every earlier version of this file was a hand-made PNG that round-tripped
   through the results zip unchanged; see `code_fixes/FIXES.md` D10.
-- `generation_pattern_panel_panel.png` — the generator asked directly, one
-  render per pattern with everything else fixed. Needed because the generative
+- `generation_pattern_panel_panel.png` and `..._run2.png` (2026-12-25) — the
+  generator asked directly, one render per pattern with everything else fixed.
+  The first run shows no pattern. The second draws stripes on the seat only and
+  turns the dots into holes in the backrest, so patterns are unreliable, not
+  always absent. Needed because the generative
   fallback never fires on a catalogue this size (`paper_concepts.md` §5), so the
   pattern question cannot be answered as a byproduct of a repair run.
 
@@ -129,9 +155,9 @@ saved outputs. See `baselines/README.md` for the protocol, results and caveats.
 
 ## `repair_comparison/` — comparison with existing text-repair methods
 
-Produced by `tiger_repair_comparison.ipynb` (Kaggle, 2026-12-16,
+Produced by `tiger_repair_comparison.ipynb` (Kaggle, 2026-12-25,
 https://www.kaggle.com/code/namareshakibangkon/tiger-repair-comparison) from the
 `abo/` run's saved outputs. It compares TIGeR's colour and material repairs on
-the 1,317 records flagged in report seed 7 with the zero-shot probe, a trained
+the 1,381 records flagged in report seed 7 with the zero-shot probe, a trained
 classifier (argmax and confident learning) and LLaVA-1.5-7B. See
 `repair_comparison/README.md` for the protocol, results and caveats.
