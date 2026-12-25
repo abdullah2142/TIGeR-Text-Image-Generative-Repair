@@ -73,15 +73,19 @@ measured a real defect that is not the binding constraint on this corpus.
 The one fix that clearly transferred is the near-black one: `black` does not
 appear in the pre-fix run's six most common pixel outputs at all — black
 products were being hue-binned as blue and green — and post-fix it is the
-fourth most common at **66.7%** correct, the highest of any colour.
+fourth most common at **66.7%** correct, the highest of any colour. (In the
+2026-12-25 run it is third, and right in 8 of 8 rows whose true colour is known.)
 
-**What the estimator's remaining error actually is:** it *declines* on **23%**
-of rows — reporting that no single colour dominates, which is correct for a
-patterned rug or a wood grain and which a twelve-value flat domain has nowhere
-to put. When it does answer, its commonest verdicts are `gray` (44.2% correct)
-and `white` (**17.6%**): the studio ground, twice. That is a *vocabulary* limit
-rather than a localisation one, and it bounds what any estimator behind that
-schema can achieve (`FIXES.md` B9).
+**What the estimator's remaining error actually is** (2026-12-25 run, the 119
+colour repairs attempted on rows with an injected colour fault): it *declines* on
+**33** of them (27.7%), reporting that no single colour dominates. That is correct
+for a patterned rug or a wood grain, and a twelve-value flat domain has nowhere to
+put it. When it does answer, its commonest verdicts are `gray` (33 rows) and
+`white` (21). Where the true colour is known, gray is right in 14 of 26 and white
+in **3 of 13**. White is also the usual studio background, so some of those
+answers probably describe the background. The rest is a *vocabulary* limit rather
+than a localisation one, and it bounds what any estimator behind that schema can
+achieve (`FIXES.md` B9).
 
 
 ### 7. Dismissal is implemented, measured, and switched off
@@ -91,12 +95,13 @@ positive and dismiss it, sparing a human the review. Measured end to end on
 ABO, that path was right **39%** of the time — and got *worse* as its threshold
 rose (0.375 at p ≥ 0.85, 0.250 at p ≥ 0.90).
 
-**The cause is specific and worth reporting.** The rule reads `p(CLEAN)` as
-"probability this row is clean". On held-out data that quantity does not rank
+**The cause is specific and worth reporting** (measured in September, before the
+path was switched off). The rule reads `p(CLEAN)` as "probability this row is
+clean". On held-out data that quantity does not rank
 cleanliness: rows the router calls CLEAN are actually clean **68–83%** of the
 time whether it states 0.55 or 0.92. The head is flat, so no threshold can
 separate the populations. The aggregate calibration hides this completely —
-overall holdout ECE is a healthy **0.027**.
+overall holdout ECE is a healthy **0.026**.
 
 **Why it matters:** a wrongly dismissed dirty row leaves the pipeline unseen by
 anyone, which is the single outcome this system is built to prevent. A wrongly
@@ -115,16 +120,21 @@ figures so a flat head cannot hide behind a healthy aggregate again.
 
 ### 8. Two encoders can agree on the same wrong image
 
-**The Limitation:** 9 of 313 clean ABO rows (**2.9%**) were edited by the
-pipeline — made worse. The qualitative grid contains one: a correct photograph
-of a black leather chaise replaced by a generic wooden chair, with every check
-passing.
+**The Limitation:** 13 of 377 flagged clean ABO rows (**3.4%**) were changed by
+the pipeline in the 2026-12-25 run. In 11 of them a correct colour was
+overwritten, and in 2 a correct image was replaced. This section is about the
+images. An earlier run gave a clear example: a correct photograph of a black
+leather chaise replaced by a generic wooden chair, with every check passing.
+
+The same weakness shows across all repairs: 45 of the 96 images written do not
+match on colour, although every one passed both encoders. All 96 have the right
+category, and some misses are listings that record no colour.
 
 **The mechanism:** image candidates are selected by caption similarity, and a
 category-typical photograph matches the words better than a specific, atypical
 product matches its own long title. **Being typical beats being correct.**
 
-**Three fixes were tried; two were refuted by measurement.** Gating replacement
+**Three fixes were tried in September; two were refuted by measurement.** Gating replacement
 on the row being a similarity outlier fails because the damaged rows *are*
 outliers (mean `sim_z` −2.86, against −4.25 for genuinely broken rows). CSLS
 hubness correction halves donor concentration (most-reused image 171 → 89) and

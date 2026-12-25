@@ -166,16 +166,15 @@ A **calibrated multinomial logistic model** is trained on 14 evidence features (
 
 **Model storage:** Transparent JSON coefficients in `data/thresholds/tiger_arbiter_model.json` (no pickle, fully auditable).
 
-**Measured performance (ABO, seed 7):** direction accuracy **0.896** (346/386)
-among acted-on rows — when the Arbiter decides to act, it picks the right
-direction nine times in ten. By true fault: `mixed` 1.000 (48/48),
-`mutate_text` 0.964 (108/112), `swap_image` 0.918 (190/207), and 0/19 on rows
-that were actually clean (acting at all is the error there — see §8.3's
-clean-row damage figure).
+**Measured performance (ABO, seed 7, 2026-12-25):** of the 195 repairs the full
+system writes, **86.7%** (169/195) change the side that was actually wrong. By
+true fault: `mixed` 10/10, `mutate_text` 75/75, `swap_image` 84/97, and 0/13 on
+rows that were actually clean (acting at all is the error there; see §8.3).
 
-Read this against the Arbiter's overall holdout routing accuracy of **0.602**:
-the gap is the γ-gate doing its job. Most of what the router gets wrong, it is
-unsure about, and abstains on rather than acting.
+With the gate off, the learned router puts 83.8% of its repairs on the right
+side, against 58.4% for random routing (§8.4). It is better at choosing the side
+than at naming the exact fault: its holdout routing accuracy is **0.602**, or
+0.692 on the 52.3% of rows above γ.
 
 ---
 
@@ -315,9 +314,10 @@ Due to heavy CLIP inference, running locally on a CPU is extremely slow. We have
 
 ## 8. Results Summary
 
-*Every figure below is pooled over 5 noise seeds with product-level bootstrap
-CIs, and traces to a committed artifact under `paper_assets/results/`. Regenerated
-2026-09-16; anything quoted elsewhere from an earlier date is stale.*
+*Every figure below traces to a committed artifact under `paper_assets/results/`.
+Detection (§8.1–8.2) is pooled over 5 noise seeds with product-level bootstrap
+CIs. Repair (§8.3–8.4) is seed 7 of the 2026-12-25 run, on all 4,977 report
+records. Repair numbers quoted elsewhere from an earlier date are stale.*
 
 ### 8.1 Detection
 
@@ -364,39 +364,59 @@ chair's photo, the pipeline catches it fewer than half the time.
 
 | Metric | Value |
 |---|---|
-| Rows repaired | 198 |
-| Attribute (colour) restoration accuracy | **0.519** (41/79) |
-| Image restoration accuracy | **0.433** (42/97) |
-| Rows escalated to human review | 1,069 |
-| Clean rows the pipeline damaged | 9 of 313 (2.9%) |
+| Rows flagged | 1,381 (377 of them clean) |
+| Rows repaired | 195 |
+| Repairs made on the side that was wrong | **86.7%** (169/195) |
+| Colour accuracy, true colour known | **0.525** (42/80) |
+| Image accuracy | **0.531** (51/96) |
+| Rows escalated to human review | 1,136 |
+| Rows with no image (sent for a new one) | 50 |
+| Flagged clean rows changed by mistake | 13 of 377 (3.4%) |
 
-Source: `results/abo/repair_ablations_summary.csv`, `repair_ablations.json`.
+Source: `results/abo/repair_ablations_summary.csv`, `repair_ablations.json`,
+`routing_experiments.csv`.
 
-Roughly half of what the system commits is correct. That is the number to
-defend, and §8.4 is why it is the right number to have optimised for.
+Roughly half of the values the system commits are correct. That is the number to
+defend, and §8.4 shows what the gate and the verifier contribute to it.
+
+**Two ways to count colour.** The full system writes 99 colours. 19 cannot be
+scored because the listing had no colour before the error was injected, which
+leaves 42/80. `repair_ablations_summary.csv` says 0.575 (42/73) because it covers
+only rows with an injected colour fault and counts those 19 as wrong. Quote 42/80,
+as the paper does.
 
 > **Dismissal is off in this configuration**, so no row is dismissed and every
-> flagged clean row escalates (`FIXES.md` D19). An earlier version of this
-> table derived the escalation count rather than measuring it; the 2026-09-16
-> re-run confirms it exactly — 1,018 + 51 = 1,069, with every other column
-> bit-identical, which also demonstrates that the dismiss branch touches
-> nothing else in the pipeline.
+> flagged clean row that is not repaired escalates (`FIXES.md` D19).
 
-### 8.4 Ablations (ABO)
+### 8.4 Ablations and router tests (ABO)
 
-| Configuration | Repaired | Colour accuracy | Image accuracy |
-|---|---|---|---|
-| Full System | 198 | **0.519** | **0.433** |
-| No Independent Verifier | 300 | 0.447 | 0.352 |
-| No Gamma Gate (γ=0) | 408 | 0.432 | 0.414 |
-| No Arbiter (random routing) | 8 | 0.000 | 0.333 |
+| Configuration | Repaired | Right side | Clean rows changed | Colour accuracy | Image accuracy |
+|---|---|---|---|---|---|
+| Full System (γ=0.60) | 195 | 86.7% | 13 | **0.525** (42/80) | **0.531** (51/96) |
+| No Independent Verifier | 297 | – | – | – | 0.424 (84/198) |
+| Learned router, no gate | 408 | 83.8% | 36 | 0.456 (62/136) | 0.478 (120/251) |
+| Random router, no gate (3 seeds) | 285 | 58.4% | 52 | 0.349 (51/146) | 0.430 (300/697) |
+| Perfect router, no gate | 389 | 100% | 0 | 0.712 (74/104) | 0.521 (135/259) |
 
-**Read every row as a risk–coverage trade, never as accuracy alone.** Removing
-the independent verifier buys 102 more repairs and costs 7 points of colour
-accuracy; removing the γ-gate buys 210 more and costs 9. The full system is the
-most conservative configuration and the most accurate one, which is the claim —
-but it repairs the fewest rows, and a reviewer who sees only the accuracy column
-will rightly ask what it cost.
+A dash means the run did not record that value. For the random router, repaired
+and clean are averages over the seeds and the rest is pooled.
+
+- **The verifier improves images.** The 102 extra image repairs written without
+  it are correct 32.4% of the time (33/102), against 53.1% with it (Fisher's
+  exact test, p = 0.004). It rejected no colour patch.
+- **The gate protects clean rows.** It cuts changed clean rows from 36 to 13
+  (p = 0.001) and halves the repairs. It does not reliably make the written
+  values better: image accuracy rises with the gate on the report split and
+  falls on the calibration split.
+- **The router chooses the side.** 83.8% against 58.4% for random (p < 0.001).
+  Its colours and images are also more often correct, but those differences are
+  not significant. A perfect router would fix many colours and barely help
+  images, where the choice of replacement is the limit.
+
+**Do not use the "No Arbiter (Random)" row of `repair_ablations_summary.csv` as
+the random baseline.** That router ran behind the 0.60 gate, which stops about
+95% of random draws, so it wrote only 12 repairs. It measures the gate, not the
+router. The table above compares the routers with the gate off for both.
 
 ### 8.5 What the numbers do not support
 
@@ -452,7 +472,7 @@ will rightly ask what it cost.
 
 ### ✅ Generative Fallback Completed
 - **Stable Diffusion XL Turbo (SDXL-Turbo)** implemented via `tiger/generator.py`.
-- Never fires in any evaluated run — retrieval-based image search always finds a same-category candidate first, confirmed by ablation (removing the generative fallback changes zero repair outcomes). Validated only standalone: correctly renders colour/material/category, drops requested pattern. (Earlier versions of this doc stated it "rescued 15 products" — that figure was incorrect and is retracted; see `honest_limitations.md` §2.)
+- Never fires in any evaluated run — retrieval-based image search always finds a same-category candidate first, confirmed by ablation (removing the generative fallback changes zero repair outcomes). Tested only standalone: it renders colour, material and category correctly, but not the requested pattern reliably. (Earlier versions of this doc stated it "rescued 15 products" — that figure was incorrect and is retracted; see `honest_limitations.md` §2.)
 
 ### ✅ Evaluation Completed
 - Repair ablation study completed.
@@ -468,18 +488,18 @@ will rightly ask what it cost.
 ### 📝 Final Stage: Paper Writing
 The engineering and experimentation phase is 100% complete. The final remaining task is drafting the academic manuscript.
 
-**Key paper-ready numbers (Fashion baseline):**
-- **Throughput:** ~6,000 products/hour on T4 GPU (vs. ~60-100/hr human curation = 80× speedup)
-- **Cost:** $0.00 API cost (SigLIP is local; SDXL-Turbo runs on free Kaggle GPU)
-- **Safety:** 269/435 ambiguous products escalated to human rather than auto-repaired
-- **Accuracy gain:** Arbiter adds +49.4% restoration accuracy over random routing
+**Key numbers for the paper (ABO, 2026-12-25 run):**
+- **Data:** 4,976 calibration products and 4,977 report products; 1,381 report rows flagged
+- **Repair:** 195 repaired, 1,136 escalated, 50 with no image
+- **Accuracy:** colours 0.525 (42/80), images 0.531 (51/96)
+- **Routing:** 83.8% of repairs on the right side, against 58.4% for random routing (no gate)
+- **Gate:** changed clean rows fall from 36 to 13; 47.7% of holdout rows fall below γ = 0.60
+- **Cost:** no API cost (SigLIP runs locally)
 
-**Key paper-ready numbers (ABO cross-domain):**
-- **Products imported:** ~2,500 (from 147,702 total, filtered to 4 mapped categories)
-- **Corruption rate:** 30% (750/2,500 synthetic errors injected)
-- **Full System:** 35 repaired, 444 escalated (post schema fix)
-- **Schema fix impact:** Escalation rate dropped from ~65% to ~59% by scoping `color` requirement to fashion-only
-- **Gamma finding:** Default gamma=0.60 never fires on ABO; domain-specific recalibration required (see §7.5)
+*The Fashion and early ABO figures that used to be listed here (269/435 escalated,
++49.4% over random routing, 35 repaired / 444 escalated, "γ = 0.60 never fires")
+came from runs with known bugs and are withdrawn. So is the 80× speedup, which
+compared against an uncited estimate of human speed.*
 
 Target venue: KDD Applied Data Science track or multimodal workshop at CVPR/ECCV
 

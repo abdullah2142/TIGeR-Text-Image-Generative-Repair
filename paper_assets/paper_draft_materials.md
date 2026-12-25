@@ -2,42 +2,53 @@
 
 Pre-formatted text, code and tables for the manuscript.
 
-> **Read this first (2026-09-16).** This file is part draft, part lab notebook.
+> **Read this first (updated 2026-12-26).** This file is part draft, part lab notebook.
 > Several sections record investigations that were later **disproven** and are
 > kept, clearly marked, so the reasoning is not re-derived — they are not
 > citable. Every section carrying a live number now says where it came from.
 >
 > | | |
 > |---|---|
-> | **Citable, current** | §1b (ablation table), §7.4 (γ distribution) |
-> | **Historical — do not cite** | §1 (A1 bug), §7.1–7.3 (pre-schema-fix run, withdrawn "early exit" story) |
+> | **Citable, current** | §1b (ablation table), "The γ Distribution on ABO" (last section) |
+> | **Historical — do not cite** | §1 (A1 bug), §4 (retracted "15 products" claim), §5 (numbers from an early run), §7.1–7.5 before the final section (pre-schema-fix run, withdrawn "early exit" story) |
 > | **Authoritative source for all current numbers** | `tiger_project_doc.md` §8, itself generated from `paper_assets/results/` |
 
 ---
 
 ## 1b. Results Section: Ablation Table (current)
 
-ABO, seed 7, pooled configurations. Regenerated 2026-09-16 from
-`paper_assets/results/abo/repair_ablations_summary.csv`.
+ABO, seed 7, all 4,977 report records, 1,381 flagged. From the 2026-12-25 run:
+`paper_assets/results/abo/routing_experiments.csv` and, for the "No Independent
+Verifier" row, `repair_ablations_summary.csv`.
 
-| Configuration | Repaired | Colour accuracy | Image accuracy |
-|---|---|---|---|
-| Full System | 198 | **0.519** (41/79) | **0.433** (42/97) |
-| No Independent Verifier | 300 | 0.447 (n=94) | 0.352 (n=199) |
-| No Gamma Gate (γ=0) | 408 | 0.432 (n=148) | 0.414 (n=237) |
-| No Arbiter (random routing) | 8 | 0.000 (n=3) | 0.333 (n=6) |
+| Configuration | Repaired | Right side | Clean rows changed | Colour accuracy | Image accuracy |
+|---|---|---|---|---|---|
+| Full System (γ=0.60) | 195 | 86.7% | 13 | **0.525** (42/80) | **0.531** (51/96) |
+| No Independent Verifier | 297 | – | – | – | 0.424 (84/198) |
+| Learned router, no gate (γ=0) | 408 | 83.8% | 36 | 0.456 (62/136) | 0.478 (120/251) |
+| Random router, no gate (3 seeds) | 285 | 58.4% | 52 | 0.349 (51/146) | 0.430 (300/697) |
+| Perfect router, no gate | 389 | 100% | 0 | 0.712 (74/104) | 0.521 (135/259) |
 
-**Present this as a risk–coverage trade, not an accuracy ranking.** The full
-system is both the most accurate and the least productive configuration:
-disabling the independent verifier buys 102 more repairs at a cost of 7 points
-of colour accuracy, and disabling the γ-gate buys 210 more at a cost of 9. A
-reader who sees only the accuracy column will ask what it cost, and the answer
-should already be in the table.
+A dash means the run did not record that value. For the random router, repaired
+and clean are averages over the seeds and the rest is pooled. Colour leaves out
+patches whose true colour is unknown; `repair_ablations_summary.csv` counts it
+differently (42/73), so do not mix the two.
 
-Two labels changed and the old ones should not be reused: the row formerly
-called **"No VLM Judge"** ablates the SigLIP encoder cross-check, not a VLM
-(`FIXES.md` E13) — no VLM was involved in any reported number — and dismissal
+**What each row supports.** The verifier improves images: the 102 extra repairs
+written without it are correct 32.4% of the time, against 53.1% with it
+(p = 0.004). The gate protects clean rows: 36 changed without it, 13 with it
+(p = 0.001), at the cost of half the repairs. It does not reliably improve the
+written values, because image accuracy moves in opposite directions on the two
+splits. The learned router clearly beats random at choosing the side
+(p < 0.001).
+
+Three things from older versions should not be reused. The row formerly called
+**"No VLM Judge"** ablates the SigLIP encoder cross-check, not a VLM
+(`FIXES.md` E13); no VLM was involved in any reported pipeline number. Dismissal
 no longer appears as an outcome because the path is disabled (`FIXES.md` D19).
+And the old **"No Arbiter"** row (0.000 colour accuracy) ran random routing
+behind the 0.60 gate, which stops about 95% of random draws, so it measured the
+gate and not the router.
 
 ---
 
@@ -177,7 +188,9 @@ Copy and paste this into your methodology section where you introduce the experi
 
 ## 4. Discussion Section: Limitations (Generative Fallback)
 
-Copy and paste this into the "Limitations" or "Discussion" section of your paper to demonstrate critical analysis of your pipeline.
+**⚠️ RETRACTED — do not cite.** The fallback never fired in any evaluated run, so
+it did not rescue 15 products. For what the generator does when tested on its
+own, see `honest_limitations.md` §2.
 
 > **Limitations of Generative Fallback**
 > While the integration of a text-to-image diffusion model (SDXL-Turbo) successfully resolves fatal missing-image errors by synthesizing category-accurate placeholders (rescuing 15 products in our ablation study), it remains strictly a fallback mechanism rather than a primary repair tool. Visual inspection of the synthesized images shows adherence to high-level categorical and colour constraints but a loss of fine-grained pattern: asked for a "printed" or "striped" shirt, the model returns a plain garment matching the primary colour attribute. We do not attribute this to the diffusion model. In the run that produced these images our prompt builder passed only colour and category and discarded the `pattern` and `material` attributes before generation, so the model was never asked for the pattern it failed to produce (corrected since; see the reproducibility notes). The observation stands; its cause is open pending regeneration with the corrected prompt. Either way it justifies our architectural decision to prioritize k-NN image swapping from the existing catalogue (`T2V`) and only route to the Generative Fallback when the candidate pool is entirely exhausted.
@@ -186,7 +199,8 @@ Copy and paste this into the "Limitations" or "Discussion" section of your paper
 
 ## 5. Results Section: Cost-Benefit Analysis (Footnote / Paragraph)
 
-Copy and paste this into your Results or Discussion section as a practical impact statement.
+**⚠️ OUTDATED — do not cite.** The timing and the 269 escalations come from an
+early run on 1,500 products, and the human speed is an uncited estimate.
 
 > **Computational and Economic Efficiency**
 > TIGeR operates with negligible computational overhead relative to manual curation. On a single NVIDIA T4 GPU (Kaggle free tier), the full pipeline processes 1,500 product records — including multimodal embedding, evidence gathering, Arbiter routing, repair execution, and SigLIP verification — in approximately 15 minutes, yielding a throughput of approximately 6,000 products per hour. In contrast, a human data curator performing the same quality verification task is estimated at 60–100 products per hour based on industry benchmarks [cite]. This represents an **80× speedup** while preserving human-in-the-loop safety for ambiguous cases (269 products escalated for manual review in our experiment). The Independent Verifier (SigLIP) runs locally with zero API cost, and the Generative Fallback (SDXL-Turbo) incurs no external service charges. For a catalogue of 100,000 products requiring quarterly quality audits, TIGeR reduces the associated labor requirement from an estimated 1,000–1,600 human-hours to under 20 GPU-hours — a cost saving of over 98% at cloud GPU rates of less than $1/hour. Furthermore, compute efficiency remains constant during cross-domain evaluation (e.g., ABO), as pipeline latency is bounded by the underlying model inference speeds rather than domain-specific parsing logic.
@@ -370,7 +384,8 @@ presented as a tuned optimum. And note the gap between the config default
 0.40 only as the repository default.
 
 Related and worth citing together: the router is **well calibrated in
-aggregate** (holdout ECE 0.027) but **not per class** — its CLEAN head is flat,
-with rows called CLEAN actually clean 68–83% of the time whether it states 0.55
-or 0.92. That per-class failure is invisible in the aggregate ECE and is what
-made the dismiss path unusable (`FIXES.md` D19).
+aggregate** (holdout ECE 0.026) but **not per class**. The mixed-error class (E3)
+has an ECE of 0.339. In September the CLEAN head was also measured to be flat:
+rows called CLEAN were actually clean 68–83% of the time whether it stated 0.55
+or 0.92. That failure is invisible in the aggregate ECE and is what made the
+dismiss path unusable (`FIXES.md` D19).

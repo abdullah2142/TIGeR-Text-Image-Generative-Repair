@@ -7,10 +7,6 @@ arrays and the per-seed sieve/evidence dumps are deliberately excluded: they
 are large, they regenerate from the notebook, and they are not what a reader
 checking a number needs.
 
-> `tiger_project_doc.md`, `reviewer_defense.md`, `paper_draft_materials.md` and
-> `honest_limitations.md` still quote repair numbers from the September and
-> October runs. Use the files here instead.
-
 Both runs used the same configuration; `run_manifest.json` in each directory is
 the authoritative record of it (γ, both seeds, the T2V category allowlist, the
 precision floor, and both model IDs). It exists so `C1` — γ having four
