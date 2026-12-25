@@ -341,8 +341,12 @@ def run_repair_ablations(noisy_df: pd.DataFrame, enc: ClipEncoder, schema: Schem
             installed = depicts.get(str(_cell(rid, "image_path")))
             if installed is None:
                 continue  # synthesised image: depicts no catalogue product
+            # the row's true colour, read as image_provenance reads it: from the
+            # audit, else the colour declared BEFORE repair. The repaired colour
+            # would let an image that matches a wrongly written colour score as
+            # correct.
             want_col = str(truth_attrs.get(rid, {}).get("color")
-                           or _attrs_of(rid).get("color", ""))
+                           or text_views.parse_attrs(attrs_before.get(rid)).get("color", ""))
             t2v_k += int(installed == (str(_cell(rid, "category")), want_col))
 
         # ---- D4: direct evidence the two-pass re-entry loop actually ran ----

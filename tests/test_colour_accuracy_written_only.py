@@ -76,3 +76,39 @@ def test_image_only_repair_is_not_a_colour_repair(tmp_path, monkeypatch):
     assert full["attr_by_field"]["color"] == {"correct": 1, "n": 2, "accuracy": 0.5}
     assert {c["row_id"] for c in res["_v2t_cases"] if c["config"] == "full"} == {"patch_ok", "patch_bad"}
     assert full["t2v_total"] == 1            # the image repair is still scored as one
+
+
+def _fake_cycle_both(working, *args, **kwargs):
+    """One row gets a wrong colour patch AND an image that matches that wrong colour."""
+    out = working.copy().set_index("row_id")
+    out.at["swapped", "attributes"] = json.dumps({"color": "yellow"})
+    out.at["swapped", "image_path"] = "y.jpg"
+    log = [{"direction": "V2T", "value_source": "probe", "estimators_agree": True,
+            "verdict": {"accepted": True}},
+           {"direction": "T2V", "verdict": {"accepted": True}}]
+    report = {"summary": {"by_status": {"repaired": 1, "escalated": 0}},
+              "outcomes": {"swapped": {"final_status": "repaired", "log": log}}}
+    return out.reset_index(), report
+
+
+def test_image_is_scored_against_the_true_colour_not_the_written_one(tmp_path, monkeypatch):
+    processed = tmp_path / "processed"
+    processed.mkdir()
+    # the image was swapped; the declared colour (blue) is the true one
+    pd.DataFrame([{"row_id": "swapped", "field": "image_path", "old_value": "orig.jpg",
+                   "new_value": "s.jpg"}]).to_csv(processed / "noise_audit_seed7.csv", index=False)
+    noisy = pd.DataFrame([{"row_id": r, "product_id": r, "category": "chair",
+                           "attributes": json.dumps({"color": c}), "image_path": i,
+                           "noise_label": lab}
+                          for r, c, i, lab in [("swapped", "blue", "s.jpg", "noisy"),
+                                               ("yellow_chair", "yellow", "y.jpg", "clean")]])
+    monkeypatch.setattr(RA.repair_mod, "run_repair_cycle", _fake_cycle_both)
+    monkeypatch.setattr(RA, "_persist_full_run", lambda *a, **k: None)
+    monkeypatch.setattr(RA, "DummyArbiter", lambda *a, **k: None)
+    model = SimpleNamespace(feature_names=[], classes=[], mean=None, scale=None,
+                            coef=None, intercept=None)
+    cfg = {"data": {"processed_dir": "processed", "outputs_dir": "outputs"}, "noise": {"seed": 7}}
+    full = RA.run_repair_ablations(noisy, None, None, None, {}, None, model, cfg,
+                                   tmp_path, sample_size=None)["full"]
+    assert full["t2v_total"] == 1
+    assert full["t2v_accuracy"] == 0.0   # a yellow chair does not match the true blue
