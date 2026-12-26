@@ -353,7 +353,7 @@ This is supported by three sub-questions:
 
 1. **RQ1 (Efficacy vs. Compute):** How much computational and financial cost can be saved by using a lightweight Sieve to triangulate and route specific errors, rather than applying heavy generative AI (SDXL/VLMs) blindly across an entire catalogue?
 2. **RQ2 (Safety & Precision):** To what extent can independent multimodal verification (SigLIP) and statistical confidence thresholding (the Gamma gate) act as a cascading safety net to prevent destructive, hallucinated repairs on highly ambiguous items?
-3. **RQ3 (Generalizability):** Can a pipeline engineered for a specific vertical (e.g., fashion) maintain its safety guarantees and efficacy on an open-domain catalog (e.g., Amazon Berkeley Objects) via lightweight schema adaptation, rather than structural retraining?
+3. **RQ3 (Generalizability):** Can a pipeline engineered for a specific vertical (fashion) work on very different domains (furniture, home décor and accessories in Amazon Berkeley Objects) when only its schema is extended and its thresholds and router are refitted?
 
 
 ---

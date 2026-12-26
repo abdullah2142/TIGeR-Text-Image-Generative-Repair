@@ -53,9 +53,16 @@ We injected 30% corruption, heavily weighted toward the most common human data-e
 
 ### Attack 5: "Your system requires a predefined schema (schema.yaml). Doesn't this limit its usefulness for open-world data?"
 
-**The Rebuttal (Lightweight Adaptation over Structural Retraining):**
-TIGeR is designed for enterprise databases, which are inherently schema-bound (e.g., SQL tables or strict JSON). Open-world, schema-less approaches are rarely used in production e-commerce. 
-Furthermore, our cross-domain experiment on the Amazon Berkeley Objects (ABO) dataset proves that generalizing TIGeR to a completely new vertical (e.g., from fashion to electronics) does *not* require retraining the pipeline architecture. It simply requires a lightweight, 3-line configuration change (e.g., scoping the `color` requirement using `required_for_categories`). This proves the architecture is highly modular and adaptable.
+**The Rebuttal (Concede the Schema, Be Exact About the Setup Cost):**
+Yes, it needs a schema, and the paper lists this as an assumption. TIGeR is built for catalogues that already have fixed fields and allowed values, such as SQL tables or structured product listings. It cannot discover new attributes (`honest_limitations.md` §1).
+
+What moving to a new domain takes, as measured on Amazon Berkeley Objects (ABO):
+1. **What stayed the same.** The five stages, their code, the frozen CLIP and SigLIP encoders, and γ = 0.60, which was not re-tuned.
+2. **What changed in the schema.** Fifteen furniture, home décor and accessory categories and one material (stone) were added, sellers' free-text colours and materials were mapped to the allowed values, and colour was made required only for the fashion categories.
+3. **What was fitted again.** The thresholds, the probe statistics, the noise floor ε and the Arbiter were all refitted on ABO's own calibration split (4,976 products). The Arbiter needs records with known faults, which come from injected errors, so no hand-labelled faults are needed. A reasonably clean calibration sample is.
+4. **What the results show.** After this setup, detection F1 is 0.689 on ABO, against 0.798 on the synthetic catalogue. The method can be fitted to a new domain. This does **not** show that one fitted model works on both.
+
+*Do not say that a new domain needs "only a 3-line configuration change" or "no retraining".* Earlier versions of this document did. The three lines were only the colour rule; the Arbiter was retrained and the thresholds were refitted. Do not cite electronics either: the reported ABO run covers furniture, home décor and accessories.
 
 ---
 
