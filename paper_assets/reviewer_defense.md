@@ -58,7 +58,7 @@ Yes, it needs a schema, and the paper lists this as an assumption. TIGeR is buil
 
 What moving to a new domain takes, as measured on Amazon Berkeley Objects (ABO):
 1. **What stayed the same.** The five stages, their code, the frozen CLIP and SigLIP encoders, and γ = 0.60, which was not re-tuned.
-2. **What changed in the schema.** Fifteen furniture, home décor and accessory categories and one material (stone) were added, sellers' free-text colours and materials were mapped to the allowed values, and colour was made required only for the fashion categories.
+2. **What changed in the schema.** The first schema covered four fashion categories. Fifteen furniture, home décor and accessory categories and ten materials (such as wood, metal and stone) were added, and colour was made required only for the fashion categories. This was done before either reported run, so the synthetic catalogue and ABO use the same schema. For ABO, sellers' free-text colours and materials were also mapped to the allowed values.
 3. **What was fitted again.** The thresholds, the probe statistics, the noise floor ε and the Arbiter were all refitted on ABO's own calibration split (4,976 products). The Arbiter needs records with known faults, which come from injected errors, so no hand-labelled faults are needed. A reasonably clean calibration sample is.
 4. **What the results show.** After this setup, detection F1 is 0.689 on ABO, against 0.798 on the synthetic catalogue. The method can be fitted to a new domain. This does **not** show that one fitted model works on both.
 
