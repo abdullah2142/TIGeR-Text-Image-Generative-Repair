@@ -1,6 +1,6 @@
 # TIGeR Pipeline Architecture
 
-The following diagram illustrates the complete, end-to-end workflow of the **Text-Image Generative Repair (TIGeR)** pipeline. It details the journey of a product record from raw input, through anomaly detection (Sieve), evidence gathering (Analyzer), routing (Arbiter), repair execution (Solver with Generative Fallback), and final verification (VLM/SigLIP Judge).
+The following diagram illustrates the complete, end-to-end workflow of the **Text-Image Guarded Repair (TIGeR)** pipeline. It details the journey of a product record from raw input, through anomaly detection (Sieve), evidence gathering (Analyzer), routing (Arbiter), repair execution (Solver with Generative Fallback), and final verification (VLM/SigLIP Judge).
 
 You can render this diagram directly in markdown editors that support Mermaid (like GitHub, Notion, or Obsidian), or paste it into a live editor like [Mermaid Live](https://mermaid.live/) to export it as an SVG/PNG for your research paper.
 

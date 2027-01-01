@@ -1,4 +1,4 @@
-"""TIGeR: Text-Image Generative Repair.
+"""TIGeR: Text-Image Guarded Repair.
 
 Package layout (maps to the five-module pipeline plus support code):
 

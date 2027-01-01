@@ -7,7 +7,7 @@
 
 ## 1. What is TIGeR?
 
-**TIGeR** (Text-Image Generative Repair) is an end-to-end pipeline that automatically detects and repairs mismatches between text descriptions and images in multimodal product catalogues.
+**TIGeR** (Text-Image Guarded Repair) is an end-to-end pipeline that automatically detects and repairs mismatches between text descriptions and images in multimodal product catalogues.
 
 **The problem it solves:** Large product databases accumulate errors over time — a "red shirt" listing ends up with a blue shirt image, a product image gets swapped with a competitor's, or an image goes missing entirely. These errors hurt downstream AI models trained on the data and degrade customer experience.
 

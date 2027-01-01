@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tiger"
 version = "0.2.0"
-description = "TIGeR: Text-Image Generative Repair -- multimodal catalogue data cleaning (Sieve, Analyzer, Arbiter, Solver, Verify)"
+description = "TIGeR: Text-Image Guarded Repair -- multimodal catalogue data cleaning (Sieve, Analyzer, Arbiter, Solver, Verify)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

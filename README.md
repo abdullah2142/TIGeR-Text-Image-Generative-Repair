@@ -1,4 +1,4 @@
-# TIGeR — Text-Image Generative Repair
+# TIGeR — Text-Image Guarded Repair
 
 A multimodal catalogue data-cleaning pipeline that detects and repairs
 image↔text mismatches in product records (wrong image, wrong colour, missing

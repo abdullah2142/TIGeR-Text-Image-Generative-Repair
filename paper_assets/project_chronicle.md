@@ -1,6 +1,6 @@
 # TIGeR Project Chronicle: A Journey from Concept to Pipeline
 
-This document serves as a comprehensive history of the TIGeR (Text-Image Generative Repair) project. It chronicles the decisions, hiccups, architectural pivots, and final outcomes that shaped the pipeline into a publication-ready system. Use this as a reference guide when writing the narrative arc of your research manuscript.
+This document serves as a comprehensive history of the TIGeR (Text-Image Guarded Repair) project. It chronicles the decisions, hiccups, architectural pivots, and final outcomes that shaped the pipeline into a publication-ready system. Use this as a reference guide when writing the narrative arc of your research manuscript.
 
 ---
 
